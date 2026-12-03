@@ -29,3 +29,109 @@ Archive:  wcf.zip
   inflating: wcf/DoD_PKE_CA_chain.pem
   inflating: wcf/README.txt
 FAIL [dod]: self-signed certificate is not in the pinned list: B1:07:B3:3F:45:3E:55:10:F6:8E:51:31:10:C6:F6:94:4B:AC:C2:63:DF:01:37:F8:21:C1:B3:C2:F8:F8:63:D2 (subject=CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US)
+
+
+Test 2 - Change TEST_INJECT from non to rogue-root
+[verify-roots] downloading DoD certs...
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/5) Installing kubectl (1.33.1-r5)
+(4/5) Installing openssl (3.5.10-r0)
+(5/5) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 254 MiB in 102 packages
+Archive:  dod.zip
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+  inflating: dod/DoD_PKE_CA_chain.pem
+  inflating: dod/README.txt
+Archive:  wcf.zip
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+  inflating: wcf/DoD_PKE_CA_chain.pem
+  inflating: wcf/README.txt
+-----
+[test] injected a rogue ROOT into DoD_CAs.crt
+FAIL [dod]: self-signed certificate is not in the pinned list: 40:6E:D4:5B:26:6F:9D:61:12:94:6B:3F:90:DA:45:D7:F5:B6:A1:5F:DF:4F:C9:84:14:65:C8:1C:C6:83:E5:7A (subject=CN=Rogue Test Root)
+
+
+Test 3 rogue-intermediate
+[verify-roots] downloading DoD certs...
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/5) Installing kubectl (1.33.1-r5)
+(4/5) Installing openssl (3.5.10-r0)
+(5/5) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 254 MiB in 102 packages
+Archive:  dod.zip
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+  inflating: dod/DoD_PKE_CA_chain.pem
+  inflating: dod/README.txt
+Archive:  wcf.zip
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+  inflating: wcf/DoD_PKE_CA_chain.pem
+  inflating: wcf/README.txt
+-----
+-----
+Certificate request self-signature ok
+subject=CN=Rogue Test Intermediate
+[test] injected a rogue INTERMEDIATE (its root is not added) into DoD_CAs.crt
+FAIL [dod]: does not chain to a pinned root: subject=CN=Rogue Test Intermediate
+
+Last test
+Replaced the Pinned values with "REPLACE_WITH_VERIFIED_SHA256"
+[verify-roots] downloading DoD certs...
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/5) Installing kubectl (1.33.1-r5)
+(4/5) Installing openssl (3.5.10-r0)
+(5/5) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 254 MiB in 102 packages
+Archive:  dod.zip
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+  inflating: dod/DoD_PKE_CA_chain.pem
+  inflating: dod/README.txt
+Archive:  wcf.zip
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+  inflating: wcf/DoD_PKE_CA_chain.pem
+  inflating: wcf/README.txt
+FAIL: pinned fingerprint list is missing or has no valid fingerprints
