@@ -1,0 +1,91 @@
+          initContainers:
+            - name: discover
+              image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 250m
+                  memory: 128Mi
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -euo pipefail
+
+                  WORK=/tmp/discover
+                  mkdir -p $WORK
+                  cd $WORK
+
+                  apk add --no-cache curl openssl unzip
+                  curl -fsSLo dod.zip https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip
+                  curl -fsSLo wcf.zip https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip
+                  mkdir -p dod wcf
+                  unzip -q -j dod.zip -d dod
+                  unzip -q -j wcf.zip -d wcf
+
+                  for z in dod wcf; do
+                    echo "=================== $z zip: README.txt ==================="
+                    head -c 8000 $z/README.txt | tr -c '[:print:]\n' '.'
+                    echo
+                    echo "=================== $z zip: the .sha256 file (non-printable bytes shown as dots) ==================="
+                    head -c 3000 $z/*.sha256 | tr -c '[:print:]\n' '.'
+                    echo
+                    echo "=================== $z zip: sha256sum of the .p7b files we downloaded ==================="
+                    sha256sum $z/*.p7b
+                  done
+
+                  openssl pkcs7 -print_certs -inform der -in dod/*DoD.der.p7b -out DoD_CAs.crt
+                  openssl pkcs7 -print_certs -inform der -in wcf/*WCF.der.p7b -out DoD_WCF_CAs.crt
+
+
+                  list_bundle() {
+                    bundle="$1"; name="$2"
+                    mkdir -p "disc-$name"
+                    awk -v d="disc-$name" '
+                      /-----BEGIN CERTIFICATE-----/ { n++; f = sprintf("%s/c%03d.pem", d, n) }
+                      f { print > f }
+                      /-----END CERTIFICATE-----/ { f = "" }' "$bundle"
+
+                    : > "disc-roots-$name.pem"
+                    echo "===== [$name] certificates in $bundle: $(ls "disc-$name" | wc -l)"
+                    for c in disc-$name/*.pem; do
+                      subj=$(openssl x509 -in "$c" -noout -subject -nameopt RFC2253)
+                      iss=$(openssl x509 -in "$c" -noout -issuer -nameopt RFC2253)
+                      end=$(openssl x509 -in "$c" -noout -enddate | cut -d= -f2)
+                      if openssl x509 -in "$c" -noout -checkend 0 >/dev/null 2>&1; then exp="no "; else exp="YES"; fi
+                      if [ "${subj#subject=}" = "${iss#issuer=}" ]; then
+                        echo "ROOT expired=$exp ends=$end | ${subj#subject=}"
+                        echo "     SHA256 $(openssl x509 -in "$c" -noout -fingerprint -sha256 | cut -d= -f2)"
+                        echo "     SHA1   $(openssl x509 -in "$c" -noout -fingerprint -sha1 | cut -d= -f2)"
+                        cat "$c" >> "disc-roots-$name.pem"
+                      else
+                        echo "SUB  expired=$exp ends=$end | ${subj#subject=} | issuer: ${iss#issuer=}"
+                      fi
+                    done
+
+                    echo "----- [$name] chain test: do all SUB certificates chain to the ROOT certificates above? (dates ignored)"
+                    okc=0; badc=0
+                    for c in disc-$name/*.pem; do
+                      subj=$(openssl x509 -in "$c" -noout -subject -nameopt RFC2253)
+                      iss=$(openssl x509 -in "$c" -noout -issuer -nameopt RFC2253)
+                      [ "${subj#subject=}" = "${iss#issuer=}" ] && continue
+                      if openssl verify -no_check_time -CAfile "disc-roots-$name.pem" -untrusted "$bundle" "$c" >/dev/null 2>&1; then
+                        okc=$((okc + 1))
+                      else
+                        badc=$((badc + 1))
+                        echo "NO CHAIN: ${subj#subject=} | issuer: ${iss#issuer=}"
+                      fi
+                    done
+                    echo "[$name] chain OK: $okc, NO CHAIN: $badc"
+                  }
+
+                  list_bundle DoD_CAs.crt dod
+                  list_bundle DoD_WCF_CAs.crt wcf
+                  echo "[discover] done"
