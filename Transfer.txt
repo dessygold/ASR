@@ -1,28 +1,32 @@
-dod-cert-updater-2612031534-vzg5z
+dod-cert-updater-2612032008-f2gqx
  SUMMARY EVENTS LOGS Terminal
 KIND
 Pod
 NAME
-dod-cert-updater-2612031534-vzg5z   
+dod-cert-updater-2612032008-f2gqx   
 NAMESPACE
 cert-manager   
 CREATED AT
-12/03/2026 10:34:14 (a few seconds ago)
+12/03/2026 15:08:41 (a few seconds ago)
 IMAGES
 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
 STATE
-Completed
+Init:ExitCode:1
 CONTAINER STATE
 sanity-check
-Container is terminated because of Completed. It exited with exit code 0. It is not started.
+Container is terminated because of Error. It exited with exit code 1. It is not started and not ready.
 dod-cert-updater
-Container is terminated because of Completed. It exited with exit code 0. It is not started.
+Container is waiting because of PodInitializing. It is not started and not ready.
 HEALTH
- Healthy
+ container "sanity-check" failed with exit code 1
+LINKS
 
 
- Sanity 
- Downloading DoD certs...
+From the job dod-cert-updater
+container "dod-cert-updater" in pod "dod-cert-updater-2612032008-f2gqx" is waiting to start: PodInitializing
+
+sanity check below
+Downloading DoD certs...
 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
 (1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
@@ -51,45 +55,4 @@ Archive:  wcf.zip
   inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
   inflating: wcf/DoD_PKE_CA_chain.pem
   inflating: wcf/README.txt
-WARN [dod]: 4 expired certificate(s) in the download
-OK [dod]: 49 certificates (live ConfigMap has 49, minimum 1)
-WARN [wcf]: 10 expired certificate(s) in the download
-OK [wcf]: 13 certificates (live ConfigMap has 13, minimum 1)
-[sanity-check] all checks passed
-
-
-dod-cert 
-
-
- Downloading DoD certs...
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
-(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
-(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
-(3/5) Installing kubectl (1.33.1-r5)
-(4/5) Installing openssl (3.5.10-r0)
-(5/5) Installing unzip (6.0-r15)
-Executing busybox-1.37.0-r20.trigger
-Executing ca-certificates-20250911-r0.trigger
-OK: 254 MiB in 102 packages
-Archive:  dod.zip
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
-  inflating: dod/DoD_PKE_CA_chain.pem
-  inflating: dod/README.txt
-Archive:  wcf.zip
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
-  inflating: wcf/DoD_PKE_CA_chain.pem
-  inflating: wcf/README.txt
-Patching dod-certs configmap...
-configmap/dod-certs patched (no change)
-Done.
+FAIL [dod]: only 49 certificates, the minimum is 9999
