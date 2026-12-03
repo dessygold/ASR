@@ -1,0 +1,8 @@
+                - name: MIN_DOD_CERTS
+                  value: "1"
+                - name: MIN_WCF_CERTS
+                  value: "1"
+                - name: MAX_DROP_PERCENT
+                  value: "20"
+                - name: EXPIRED_IS_FATAL
+                  value: "false"
