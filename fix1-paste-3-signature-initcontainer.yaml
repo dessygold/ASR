@@ -1,0 +1,106 @@
+          initContainers:
+            - name: verify-signature
+              image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 250m
+                  memory: 128Mi
+              env:
+                - name: PINNED_ROOTS
+                  value: |
+                    # One SHA-256 fingerprint per line (format printed by the discovery step).
+                    # DoD Root CA 3 (SHA-1 D7:3C:A9:11:02:A2:20:4A:36:45:9E:D3:22:13:B4:67:D7:CE:97:FB matches the STIG listing)
+                    B1:07:B3:3F:45:3E:55:10:F6:8E:51:31:10:C6:F6:94:4B:AC:C2:63:DF:01:37:F8:21:C1:B3:C2:F8:F8:63:D2
+                    # DoD Root CA 4 (SHA-1 B8:26:9F:25:DB:D9:37:EC:AF:D4:C3:5A:98:38:57:17:23:F2:D0:26 matches the STIG listing)
+                    55:9A:51:89:45:2B:13:F8:23:3F:00:22:36:3C:06:F2:6E:3C:51:7C:1D:4B:77:44:50:35:95:9D:F3:24:4F:74
+                    # DoD Root CA 5 (SHA-1 4E:CB:5C:C3:09:56:70:45:4D:A1:CB:D4:10:FC:92:1F:46:B8:56:4B matches the STIG listing)
+                    1F:4E:DE:9D:C2:A2:41:F6:52:1B:F5:18:42:4A:CD:49:EB:E8:44:20:E6:9D:AF:5B:AC:57:AF:1F:8E:E2:94:A9
+                    # DoD Root CA 6 (SHA-1 D3:7E:CF:61:C0:B4:ED:88:68:1E:F3:63:0C:4E:2F:C7:87:B3:7A:EF matches the STIG listing)
+                    2A:5E:41:AC:A9:3D:F7:CC:49:6D:23:69:B7:A0:A0:37:04:5D:50:2F:1A:BA:AF:76:97:5F:C0:7C:66:60:CF:93
+                    # DoD WCF Root CA 1 (SHA-1 CA:73:85:6F:1B:D2:80:83:6E:B7:E0:39:FB:85:9E:71:5F:87:C6:34 - NOT yet confirmed by an independent source)
+                    9B:52:12:D9:2D:07:3B:1D:5E:8D:67:2E:94:D1:FB:47:2F:46:D1:5A:EA:2E:E4:D1:31:E5:C6:43:6B:74:B8:6E
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -euo pipefail
+
+                  WORK=/tmp/sig
+                  mkdir -p $WORK
+                  cd $WORK
+
+                  apk add --no-cache curl openssl unzip
+                  curl -fsSLo dod.zip https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip
+                  curl -fsSLo wcf.zip https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip
+                  mkdir -p dod wcf
+                  unzip -q -j dod.zip -d dod
+                  unzip -q -j wcf.zip -d wcf
+
+                  PINNED=/tmp/pinned.txt
+                  printf '%s\n' "$PINNED_ROOTS" > "$PINNED"
+
+                  set +e
+
+                  verify_signed() {
+                    z="$1"
+                    echo "=================== [$z] signed hash file check ==================="
+                    cd "$WORK/$z"
+
+                    n=$(grep -c 'BEGIN CERTIFICATE' DoD_PKE_CA_chain.pem || true)
+                    echo "certificates in DoD_PKE_CA_chain.pem: $n (README expects 2: one root and one subordinate)"
+                    rm -f chain-*.pem
+                    awk '/-----BEGIN CERTIFICATE-----/{k++; f=sprintf("chain-%d.pem",k)} f{print > f} /-----END CERTIFICATE-----/{f=""}' DoD_PKE_CA_chain.pem
+
+                    c=chain-1.pem
+                    subj=$(openssl x509 -in "$c" -noout -subject -nameopt RFC2253)
+                    iss=$(openssl x509 -in "$c" -noout -issuer -nameopt RFC2253)
+                    fp=$(openssl x509 -in "$c" -noout -fingerprint -sha256 | cut -d= -f2)
+                    echo "first certificate: ${subj#subject=}"
+                    echo "   SHA256 $fp"
+                    echo "   SHA1   $(openssl x509 -in "$c" -noout -fingerprint -sha1 | cut -d= -f2)"
+                    if [ "${subj#subject=}" = "${iss#issuer=}" ]; then root_self="yes"; else root_self="NO"; fi
+                    if grep -qix "$fp" "$PINNED"; then root_pinned="yes"; else root_pinned="NO"; fi
+                    echo "   self-signed (a root): $root_self | in our pinned list: $root_pinned"
+
+                    sig=$(ls ./*.sha256 | head -1)
+                    echo "signed file: $sig"
+                    openssl pkcs7 -inform DER -in "$sig" -print_certs -out signer-certs.pem 2>/dev/null || true
+                    rm -f sc-*.pem
+                    awk '/-----BEGIN CERTIFICATE-----/{k++; f=sprintf("sc-%d.pem",k)} f{print > f} /-----END CERTIFICATE-----/{f=""}' signer-certs.pem
+                    for s in sc-*.pem; do
+                      [ -f "$s" ] || continue
+                      if openssl x509 -in "$s" -noout -checkend 0 >/dev/null 2>&1; then st="valid now"; else st="EXPIRED"; fi
+                      echo "certificate inside the signature: $(openssl x509 -in "$s" -noout -subject -nameopt RFC2253 | cut -c9-80) | ends $(openssl x509 -in "$s" -noout -enddate | cut -d= -f2) | $st"
+                    done
+
+                    sigres="FAILED"
+                    if openssl smime -verify -in "$sig" -inform DER -CAfile DoD_PKE_CA_chain.pem -no_check_time -out payload.txt >/dev/null 2>smime.err; then
+                      sigres="VERIFIED"
+                    elif openssl smime -verify -in "$sig" -inform DER -CAfile DoD_PKE_CA_chain.pem -no_check_time -purpose any -out payload.txt >/dev/null 2>smime.err; then
+                      sigres="VERIFIED (needed -purpose any)"
+                    else
+                      echo "signature error output:"; cat smime.err
+                    fi
+                    echo "signature on $sig: $sigres"
+
+                    hashres="NOT CHECKED"
+                    if [ -s payload.txt ]; then
+                      tr -d '\r' < payload.txt > payload.lf
+                      if sha256sum -c payload.lf > hashes.txt 2>&1; then hashres="ALL MATCH"; else hashres="MISMATCH"; fi
+                      cat hashes.txt
+                    fi
+                    echo "RESULT [$z]: root pinned=$root_pinned | signature=$sigres | file hashes=$hashres"
+                  }
+
+                  verify_signed dod
+                  verify_signed wcf
+                  cd "$WORK"
+                  echo "[verify-signature] done"
