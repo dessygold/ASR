@@ -1,296 +1,440 @@
-see Below the details of the core-Trust-manager dev Argo CD 
-CORE-TRUST-MANAGER
+Downloading DoD certs...
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/5) Installing kubectl (1.33.1-r5)
+(4/5) Installing openssl (3.5.10-r0)
+(5/5) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 254 MiB in 102 packages
+Archive:  dod.zip
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+  inflating: dod/DoD_PKE_CA_chain.pem
+  inflating: dod/README.txt
+Archive:  wcf.zip
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+  inflating: wcf/DoD_PKE_CA_chain.pem
+  inflating: wcf/README.txt
+Patching dod-certs configmap...
+configmap/dod-certs patched (no change)
+Done.
+Downloading DoD certs...
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/5) Installing kubectl (1.33.1-r5)
+(4/5) Installing openssl (3.5.10-r0)
+(5/5) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 254 MiB in 102 packages
+Archive:  dod.zip
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+  inflating: dod/DoD_PKE_CA_chain.pem
+  inflating: dod/README.txt
+Archive:  wcf.zip
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+  inflating: wcf/DoD_PKE_CA_chain.pem
+  inflating: wcf/README.txt
+Patching dod-certs configmap...
+configmap/dod-certs patched (no change)
+Done.
+Downloading DoD certs...
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/5) Installing kubectl (1.33.1-r5)
+(4/5) Installing openssl (3.5.10-r0)
+(5/5) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 254 MiB in 102 packages
+Archive:  dod.zip
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+  inflating: dod/DoD_PKE_CA_chain.pem
+  inflating: dod/README.txt
+Archive:  wcf.zip
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+  inflating: wcf/DoD_PKE_CA_chain.pem
+  inflating: wcf/README.txt
+Patching dod-certs configmap...
+configmap/dod-certs patched (no change)
+Done.
 
-This is a multi-source app, see the Sources tab for repository URLs and source-related information.
-PROJECT
-core
-LABELS
-argocd.argoproj.io/instance=gitops-core component=platform system=core
-ANNOTATIONS
-argocd.argoproj.io/hydrate=hard argocd.argoproj.io/hydrate-timestamp=2026-11-06T18:19:10.525532742Z argocd.argoproj.io/sync-wave=0 argocd.argoproj.io/tracking-id=gitops-core:argoproj.io/Application:argocd/core-trust-manager
-CLUSTER
-in-cluster (https://kubernetes.default.svc)
+
+EVENTS Below
+REASON
+MESSAGE
+COMPONENT
+COUNT
+FIRST OCCURRED
+LAST OCCURRED
+PolicyViolation
+policy require-labels/check-for-labels fail: validation error: The label `app.kubernetes.io/name` is required. rule check-for-labels failed at path /metadata/labels/app.kubernetes.io/name/
+kyverno-admission
+1
+2m ago
+Today at 9:47 AM
+2m ago
+Today at 9:47 AM
+Pulled
+Container image "186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5" already present on machine and can be accessed by the pod
+kubelet
+1
+2m ago
+Today at 9:46 AM
+2m ago
+Today at 9:46 AM
+Created
+Container created
+kubelet
+1
+2m ago
+Today at 9:46 AM
+2m ago
+Today at 9:46 AM
+Started
+Container started
+kubelet
+1
+2m ago
+Today at 9:46 AM
+2m ago
+Today at 9:46 AM
+PolicyViolation
+policy require-labels/check-for-labels fail: validation error: The label `app.kubernetes.io/name` is required. rule check-for-labels failed at path /metadata/labels/app.kubernetes.io/name/
+kyverno-admission
+1
+2m ago
+Today at 9:46 AM
+2m ago
+Today at 9:46 AM
+Scheduled
+Successfully assigned cert-manager/dod-cert-updater-2612031446-wqdfz to ip-10-136-6-249.us-gov-west-1.compute.internal
+default-scheduler
+1
+2m ago
+Today at 9:46 AM
+2m ago
+Today at 9:46 AM
+
+
+
+
+summary page below 
+Podpod
+dod-cert-updater-2612031452-wmvg5
+ SUMMARY EVENTS LOGS Terminal
+KIND
+Pod
+NAME
+dod-cert-updater-2612031452-wmvg5   
 NAMESPACE
 cert-manager   
 CREATED AT
-08/26/2026 19:16:32 (3 months ago)
-SYNC OPTIONS
- ServerSideApply
-RETRY OPTIONS
-Retry disabled
-STATUS
- Synced to v0.26.0 (v0.26.0) and (1) more
-HEALTH
- Healthy
-LINKS
+12/03/2026 09:52:58 (a minute ago)
 IMAGES
 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
-186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/trust-manager/trust-manager:v0.26.0
-SYNC POLICY
-
-AUTOMATED
-
-ENABLE AUTO-SYNC ( Box was checked )
-
-PRUNE RESOURCES (Box was checked )
-
-SELF HEAL ( Box was checked) 
-STATUS BADGE
-
-
-
-URL 
-
-https://argo-dev.cdso.army.mil/api/badge?name=core-trust-manager&revision=true&showAppName=true
-INFO
-
-
-Below is the cronjob 
-summary 
-CronJobcronjob
+STATE
+Completed
+CONTAINER STATE
 dod-cert-updater
- SUMMARY EVENTS LOGS
-KIND
-CronJob
-NAME
-dod-cert-updater   
-NAMESPACE
-cert-manager   
-CREATED AT
-08/26/2026 19:16:34 (3 months ago)
-LAST SUCCESSFUL
-12/02/2026 14:34:07 (4 hours ago)
-STATUS
- Synced
+Container is terminated because of Completed. It exited with exit code 0. It is not started.
 HEALTH
  Healthy
-HEALTH DETAILS
-CronJob has completed its last execution successfully
-LINKS
 
 
-###################
-Cronjob Live Manifest below
-apiVersion: batch/v1
-kind: CronJob
+
+
+ And see below what the live manifest was showing after creating the job, i noticed the other script update reverted but the env still stays 
+ apiVersion: v1
+kind: Pod
 metadata:
-  annotations:
-    argocd.argoproj.io/tracking-id: core-trust-manager:batch/CronJob:cert-manager/dod-cert-updater
-  creationTimestamp: '2026-08-26T23:16:34Z'
+  creationTimestamp: '2026-12-03T14:52:58Z'
+  generateName: dod-cert-updater-2612031452-
   generation: 1
-  name: dod-cert-updater
+  labels:
+    batch.kubernetes.io/controller-uid: 884d74a4-c3f6-4d44-9464-c2e7b443d0c5
+    batch.kubernetes.io/job-name: dod-cert-updater-2612031452
+    controller-uid: 884d74a4-c3f6-4d44-9464-c2e7b443d0c5
+    job-name: dod-cert-updater-2612031452
+    topology.kubernetes.io/region: us-gov-west-1
+    topology.kubernetes.io/zone: us-gov-west-1c
+  name: dod-cert-updater-2612031452-wmvg5
   namespace: cert-manager
-  resourceVersion: '316452109'
-  uid: 9a268201-e36b-41d5-b7af-a69fd8bde73e
+  ownerReferences:
+    - apiVersion: batch/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: Job
+      name: dod-cert-updater-2612031452
+      uid: 884d74a4-c3f6-4d44-9464-c2e7b443d0c5
+  resourceVersion: '317248127'
+  uid: deb3e6e5-569d-44ed-bf1a-2d7a1a2aca3a
 spec:
-  concurrencyPolicy: Forbid
-  failedJobsHistoryLimit: 3
-  jobTemplate:
-    metadata: {}
-    spec:
-      activeDeadlineSeconds: 300
-      backoffLimit: 1
-      template:
-        metadata: {}
-        spec:
-          containers:
-            - command:
-                - /bin/sh
-                - -c
-                - >
-                  set -euo pipefail
+  containers:
+    - command:
+        - /bin/sh
+        - -c
+        - >
+          set -euo pipefail
 
 
-                  WORK=/work
+          WORK=/work
 
-                  mkdir -p $WORK
+          mkdir -p $WORK
 
-                  cd $WORK
-
-
-                  echo "Downloading DoD certs..."
+          cd $WORK
 
 
-                  apk add --no-cache curl openssl unzip kubectl
-
-                  curl -fsSLo dod.zip
-                  https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip
-
-                  curl -fsSLo wcf.zip
-                  https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip
-
-                  mkdir -p dod wcf
-
-                  unzip -j dod.zip -d dod
-
-                  unzip -j wcf.zip -d wcf
-
-                  openssl pkcs7 -print_certs -inform der -in dod/*DoD.der.p7b
-                  -out DoD_CAs.crt
-
-                  openssl pkcs7 -print_certs -inform der -in wcf/*WCF.der.p7b
-                  -out DoD_WCF_CAs.crt
+          echo "Downloading DoD certs..."
 
 
-                  echo "Patching dod-certs configmap..."
+          apk add --no-cache curl openssl unzip kubectl
+
+          curl -fsSLo dod.zip
+          https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip
+
+          curl -fsSLo wcf.zip
+          https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip
+
+          mkdir -p dod wcf
+
+          unzip -j dod.zip -d dod
+
+          unzip -j wcf.zip -d wcf
+
+          openssl pkcs7 -print_certs -inform der -in dod/*DoD.der.p7b -out
+          DoD_CAs.crt
+
+          openssl pkcs7 -print_certs -inform der -in wcf/*WCF.der.p7b -out
+          DoD_WCF_CAs.crt
 
 
-                  kubectl create configmap dod-certs \
-                    --namespace="$NAMESPACE" \
-                    --from-file=DoD_CAs.crt=/work/DoD_CAs.crt \
-                    --from-file=DoD_WCF_CAs.crt=/work/DoD_WCF_CAs.crt \
-                    --dry-run=client -o json |
-                    kubectl patch configmap dod-certs \
-                      --namespace="$NAMESPACE" \
-                      --type merge \
-                      --patch-file=/dev/stdin
+          echo "Patching dod-certs configmap..."
 
-                  echo "Done."
-              env:
-                - name: NAMESPACE
-                  valueFrom:
-                    fieldRef:
-                      apiVersion: v1
-                      fieldPath: metadata.namespace
-              image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
-              imagePullPolicy: IfNotPresent
-              name: dod-cert-updater
-              resources:
-                limits:
-                  cpu: 250m
-                  memory: 128Mi
-                requests:
-                  cpu: 50m
-                  memory: 64Mi
-              securityContext:
-                allowPrivilegeEscalation: false
-                capabilities:
-                  drop:
-                    - ALL
-              terminationMessagePath: /dev/termination-log
-              terminationMessagePolicy: File
-              volumeMounts:
-                - mountPath: /work
-                  name: work
-          dnsPolicy: ClusterFirst
-          restartPolicy: Never
-          schedulerName: default-scheduler
-          securityContext:
-            seccompProfile:
-              type: RuntimeDefault
-          serviceAccount: dod-cert-updater
-          serviceAccountName: dod-cert-updater
-          terminationGracePeriodSeconds: 30
-          volumes:
-            - emptyDir: {}
-              name: work
-  schedule: 0 2 * * *
-  successfulJobsHistoryLimit: 3
-  suspend: false
+
+          kubectl create configmap dod-certs \
+            --namespace="$NAMESPACE" \
+            --from-file=DoD_CAs.crt=/work/DoD_CAs.crt \
+            --from-file=DoD_WCF_CAs.crt=/work/DoD_WCF_CAs.crt \
+            --dry-run=client -o json |
+            kubectl patch configmap dod-certs \
+              --namespace="$NAMESPACE" \
+              --type merge \
+              --patch-file=/dev/stdin
+
+          echo "Done."
+      env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: MIN_DOD_CERTS
+          value: '1'
+        - name: MIN_WCF_CERTS
+          value: '1'
+        - name: MAX_DROP_PERCENT
+          value: '20'
+        - name: EXPIRED_IS_FATAL
+          value: 'false'
+      image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
+      imagePullPolicy: IfNotPresent
+      name: dod-cert-updater
+      resources:
+        limits:
+          cpu: 250m
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      securityContext:
+        allowPrivilegeEscalation: false
+        capabilities:
+          drop:
+            - ALL
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+        - mountPath: /work
+          name: work
+        - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+          name: kube-api-access-9qvdd
+          readOnly: true
+  dnsPolicy: ClusterFirst
+  enableServiceLinks: true
+  nodeName: ip-10-136-6-249.us-gov-west-1.compute.internal
+  preemptionPolicy: PreemptLowerPriority
+  priority: 0
+  restartPolicy: Never
+  schedulerName: default-scheduler
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccount: dod-cert-updater
+  serviceAccountName: dod-cert-updater
+  terminationGracePeriodSeconds: 30
+  tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 300
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 300
+  volumes:
+    - emptyDir: {}
+      name: work
+    - name: kube-api-access-9qvdd
+      projected:
+        defaultMode: 420
+        sources:
+          - serviceAccountToken:
+              expirationSeconds: 3607
+              path: token
+          - configMap:
+              items:
+                - key: ca.crt
+                  path: ca.crt
+              name: kube-root-ca.crt
+          - downwardAPI:
+              items:
+                - fieldRef:
+                    apiVersion: v1
+                    fieldPath: metadata.namespace
+                  path: namespace
 status:
-  lastScheduleTime: '2026-12-02T02:00:00Z'
-  lastSuccessfulTime: '2026-12-02T19:34:07Z'
-
-
-##############################
-Below is the log section for the cronjob
-CronJobcronjob
-dod-cert-updater
- SUMMARY EVENTS LOGS
-containing
-Downloading DoD certs...
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
-(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.9-r2)
-(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.9-r2)
-(3/5) Installing kubectl (1.33.1-r5)
-(4/5) Installing openssl (3.5.9-r2)
-(5/5) Installing unzip (6.0-r15)
-Executing busybox-1.37.0-r20.trigger
-Executing ca-certificates-20250911-r0.trigger
-OK: 254 MiB in 102 packages
-Archive:  dod.zip
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
-  inflating: dod/DoD_PKE_CA_chain.pem
-  inflating: dod/README.txt
-Archive:  wcf.zip
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
-  inflating: wcf/DoD_PKE_CA_chain.pem
-  inflating: wcf/README.txt
-Patching dod-certs configmap...
-configmap/dod-certs patched (no change)
-Done.
-Downloading DoD certs...
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
-(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
-(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
-(3/5) Installing kubectl (1.33.1-r5)
-(4/5) Installing openssl (3.5.10-r0)
-(5/5) Installing unzip (6.0-r15)
-Executing busybox-1.37.0-r20.trigger
-Executing ca-certificates-20250911-r0.trigger
-OK: 254 MiB in 102 packages
-Archive:  dod.zip
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
-  inflating: dod/DoD_PKE_CA_chain.pem
-  inflating: dod/README.txt
-Archive:  wcf.zip
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
-  inflating: wcf/DoD_PKE_CA_chain.pem
-  inflating: wcf/README.txt
-Patching dod-certs configmap...
-configmap/dod-certs patched (no change)
-Done.
-Downloading DoD certs...
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
-fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
-(1/5) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
-(2/5) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
-(3/5) Installing kubectl (1.33.1-r5)
-(4/5) Installing openssl (3.5.10-r0)
-(5/5) Installing unzip (6.0-r15)
-Executing busybox-1.37.0-r20.trigger
-Executing ca-certificates-20250911-r0.trigger
-OK: 254 MiB in 102 packages
-Archive:  dod.zip
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD.sha256
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
-  inflating: dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
-  inflating: dod/DoD_PKE_CA_chain.pem
-  inflating: dod/README.txt
-Archive:  wcf.zip
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF.sha256
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
-  inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
-  inflating: wcf/DoD_PKE_CA_chain.pem
-  inflating: wcf/README.txt
-Patching dod-certs configmap...
-configmap/dod-certs patched (no change)
-Done.
+  allocatedResources:
+    cpu: 50m
+    memory: 64Mi
+  conditions:
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-03T14:53:13Z'
+      observedGeneration: 1
+      status: 'False'
+      type: PodReadyToStartContainers
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-03T14:52:58Z'
+      observedGeneration: 1
+      reason: PodCompleted
+      status: 'True'
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-03T14:53:12Z'
+      observedGeneration: 1
+      reason: PodCompleted
+      status: 'False'
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-03T14:53:12Z'
+      observedGeneration: 1
+      reason: PodCompleted
+      status: 'False'
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: '2026-12-03T14:52:58Z'
+      observedGeneration: 1
+      status: 'True'
+      type: PodScheduled
+  containerStatuses:
+    - allocatedResources:
+        cpu: 50m
+        memory: 64Mi
+      containerID: containerd://8140d3d1953fdddbddd3e3713dcf51fb71f49c71548f6a50e50f5e21b8659b62
+      image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
+      imageID: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools@sha256:3d2e7485a9af4d734d7a9fafde89ed3580634bafccab8b2fd19b9b2697072b44
+      lastState: {}
+      name: dod-cert-updater
+      ready: false
+      resources:
+        limits:
+          cpu: 250m
+          memory: 128Mi
+        requests:
+          cpu: 50m
+          memory: 64Mi
+      restartCount: 0
+      started: false
+      state:
+        terminated:
+          containerID: containerd://8140d3d1953fdddbddd3e3713dcf51fb71f49c71548f6a50e50f5e21b8659b62
+          exitCode: 0
+          finishedAt: '2026-12-03T14:53:11Z'
+          reason: Completed
+          startedAt: '2026-12-03T14:52:59Z'
+      user:
+        linux:
+          gid: 0
+          supplementalGroups:
+            - 0
+            - 1
+            - 2
+            - 3
+            - 4
+            - 6
+            - 10
+            - 11
+            - 20
+            - 26
+            - 27
+          uid: 0
+      volumeMounts:
+        - mountPath: /work
+          name: work
+        - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+          name: kube-api-access-9qvdd
+          readOnly: true
+          recursiveReadOnly: Disabled
+  hostIP: 10.136.6.249
+  hostIPs:
+    - ip: 10.136.6.249
+  observedGeneration: 1
+  phase: Succeeded
+  podIP: 100.64.103.224
+  podIPs:
+    - ip: 100.64.103.224
+  qosClass: Burstable
+  resources:
+    limits:
+      cpu: 250m
+      memory: 128Mi
+    requests:
+      cpu: 28m
+      memory: 64Mi
+  startTime: '2026-12-03T14:52:58Z'
