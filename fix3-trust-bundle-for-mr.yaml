@@ -1,0 +1,22 @@
+apiVersion: trust.cert-manager.io/v1alpha1
+kind: Bundle
+metadata:
+  name: dsop-certs
+spec:
+  sources:
+    # Sources are listed by name on purpose. Adding a new CA now needs a reviewed
+    # change to this file, instead of just adding a ConfigMap with a label.
+    - configMap:
+        name: dod-certs
+        includeAllKeys: true
+    - configMap:
+        name: ac2sp-root-cert-email
+        includeAllKeys: true
+    - configMap:
+        name: aws-gov-west-1-rds-bundle
+        includeAllKeys: true
+  target:
+    configMap:
+      key: dsop-certificates.crt
+    secret:
+      key: dsop-certificates.crt
