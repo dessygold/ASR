@@ -1,31 +1,410 @@
-dod-cert-updater-2612032008-f2gqx
  SUMMARY EVENTS LOGS Terminal
 KIND
 Pod
 NAME
-dod-cert-updater-2612032008-f2gqx   
+dod-cert-updater-2612032242-sh442   
 NAMESPACE
 cert-manager   
 CREATED AT
-12/03/2026 15:08:41 (a few seconds ago)
+12/03/2026 17:42:32 (a minute ago)
 IMAGES
 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
 STATE
-Init:ExitCode:1
+Completed
 CONTAINER STATE
-sanity-check
-Container is terminated because of Error. It exited with exit code 1. It is not started and not ready.
+discover
+Container is terminated because of Completed. It exited with exit code 0. It is not started.
 dod-cert-updater
-Container is waiting because of PodInitializing. It is not started and not ready.
+Container is terminated because of Completed. It exited with exit code 0. It is not started.
 HEALTH
- container "sanity-check" failed with exit code 1
+ Healthy
 LINKS
 
 
-From the job dod-cert-updater
-container "dod-cert-updater" in pod "dod-cert-updater-2612032008-f2gqx" is waiting to start: PodInitializing
+Discover logs below
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
+fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
+(1/4) Upgrading libcrypto3 (3.5.4-r0 -> 3.5.10-r0)
+(2/4) Upgrading libssl3 (3.5.4-r0 -> 3.5.10-r0)
+(3/4) Installing openssl (3.5.10-r0)
+(4/4) Installing unzip (6.0-r15)
+Executing busybox-1.37.0-r20.trigger
+Executing ca-certificates-20250911-r0.trigger
+OK: 193 MiB in 101 packages
+=================== dod zip: README.txt ===================
+.............................................................................................................
+.
+..rti.i..t...................
+.
+.............................................................................................................
+.
+.i....n..r..ti.n:.
+.
+.....tr..t.r.....t....i...n.......r..i....t..t...nt.in...rti.i..t...in.t.i....n...........t.i..p.tt.rn:.
+.
+..rti.i..t...p.....[..n......r.i.n].[.r..p].[....r..p.in..r..ti.n].[.n...in.].[.i...t.p.].
+.
+...r.:.
+.......n......r.i.n..i..........r.i.n.i..nti.i..ti.n.n....r....t.....r......r..in.r..........
+......r..p..i..............rti.i..t...r..pin....i...i...it..r.............................r......
+.........r..p.in..r..ti.n..i.....iti.n.....t.i.......t...i......t....t....i.....nt.in....it..t......t.......r.in.t.....
+......n...in...i..t....n...in..............in.t....i....n..i...it..r...r..r.p....
+......i...t.p...i..t....i.....t.n.i.n...i......t..it..t.....nt.nt.....t....i....
+.
+...r..i.....p..i....i.....i.....pp.rt..t.....ri.i..ti.n....t.i....n..........i.....nt.in.............t...i.....nt.in....
+p...........i.............in.......in.t.i....n.....n.........n..i.it......i.n......t.................i.nin...r...nti....
+.....tr..t.r.....it...i...n............t.i..p.tt.rn:.
+.
+..rti.i..t...p.....[..n......r.i.n].[.r..p]........
+.
+...r.:.
+.......n......r.i.n..i..........r.i.n.i..nti.i..ti.n.n....r....t.....r......r..in.r..........
+......r..p..i..............rti.i..t...r..pin....i...i...it..r.............................r......
+.
+..ri.i..ti.n:.
+.
+.
+.....ri...t.i.........p.......p......p.r..r..t.........in...t.p.:.
+.
+.
+......t.r.in..t........print..n.t..........t.....n..r...i...t....i.n.r.....i.......t....ir.t...............in.p.....rti.i..t.....in..t.........in.......n.:.
+.p.n..........in...............in.p..........t..i....r...in..rprint..n...t.
+.
+..ri...t..t.t.....tp.t.i..nti.i.........r..t.....n..t..t.t...i....r..n........t..in....r..i..nti........r.....p......tp.t...r....i.n.r.i.......n..r........t..............:.
+.
+......t...................rn..nt.........................t......
+i....r...................rn..nt.........................t......
+......in..rprint...:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:...
+.
+.
+.....ri...t.........in..rprint....t..........t....i..nti.i...in..t.p......in.t.t.........p..t....t..ttp.:...r...i....i.:.
+.
+.......t.t.......r..t.in.i..t...in..t.p.........................r...t....i.t..........i.t.....p....ti........n....i........it......ti.n..
+....i.....i....t...i...t.....rti.i..t..
+....r....t..t.....tt......t.....rti.i..t..p.....n....ri...t..t.t....i.t...........rti.i..t...in..rprint...t.....t...........tp.t.in..t.p..........
+.
+.
+.....ri...t..t..n...t..........t..n...n......r.in.t.......r.t....i.nin....rti.i..t...r..pr...nt.in.t.................in.p....i.....in..t.........in.......n.:.
+.p.n.....r..p......n..r.....rt.i.................in.p......p.n....p......print...rt...n...t.
+.
+..ri...t..t.t.....tp.t...t.....t.....tp.t..r....t.p...........r....i.nin....rti.i..t.....inin...i..................t.........t.....:.
+.
+......t..................rn..nt.........................t......
+i....r..................rn..nt.........................t......
+.
+......t..................rn..nt..................................
+i....r..................rn..nt.........................t......
+.
+..n.ir..t..t..n...t.....rti.i..t....r...i.t......n.........t.....i....r..n........t..in..........r..i..nti......n...n......r.in.t......i....r...t.....t..........t.....ntr...n........t.i...i...r.nt...
+.
+.
+.....ri...t...........i.n.t.r...n...rti.i..t............................in..t.........in.......n.:.
+.
+.n........:.
+...p.n......i......ri....in...rti.i..t...........................in..r..........i.................in.p......................
+.
+..ri...t.........in....tp.t:.
+..ri.i..ti.n............
+.
+.
+.n..in..:.
+...p.n......i......ri....in...rti.i..t...........................in..r..........i.................in.p..........ni.................
+.
+..ri...t.........in....tp.t:.
+..ri.i..ti.n............
+.
+.
+.n..in....:.
+.
+..ri...t....i.n.t.r...n.t.........i..:.
+...p.n......i......ri....in...rti.i..t...........................in..r..........i.................in.p...
+.
+..ri...t.........in....tp.t:.
+..ri.i..ti.n............
+.
+...n...r.......i....i.t...in.t.....tp.t....t....p.n......i......ri........n.....n.r.t..............:.
+....rt.ti........i...................
+.
+..ri...t..t.t.....tp.t...t.....t.........i.t.....r.t....i...in.t.....rti.i..t...........................p.n......i......ri.....tp.t..
+.
+.
+.............................................................................................................
+.
+.....:.
+.
+.p.n...........p.rt......rti.i..t...t......n..t.n.t........i.....r.........n..p.n.......i....n...........................p.........t.........in.......n.:.
+.p.n....p......in...rti.i..t.....................r.p....in..r....r..print...rt.....t..................p...
+.
+..r...r....t.i....in.tr..ti.n...in....r...ttin...t.rt....it...ir......n..in.....i....n...r.........r......n............it....n.....r.........r....r.......i.....ir....
+=================== dod zip: the .sha256 file (non-printable bytes shown as dots) ===================
+..................................................................................................................................rti.i..t.....................r.p...
+....................................................................rti.i..t...................p...p...
+....................................................................rti.i..t..........................t........r.p...
+....................................................................rti.i..t..........................t........r.p...
+....................................................................rti.i..t..........................t........r.p...
+....................................................................rti.i..t..........................t........r.p...
+.........................................................................t.t.
+..
+...................................].....................
+...........rn..nt...
+.............
+............................................................................................
+...........rn..nt...
+.............
+....................
+.............................................................................
+..................:.....i..........:.........]...............n.....................:...................................[..........t........
+............................:.......................t.........................i.........................................................................p.....p.........:..................ttp:...r...i....i...r.................r........................................................r..............................................ttp:...r...i....i...i.n.................r...............ttp:.....p..i....i.................i.....tt..tr...i...i....................................................
+.......
+......................................r........:.......p.....
+............t...................
+..............................................p..........................................................................].............................................................................................[.....................
+...........rn..nt...
+.............
+............................t......................................].....................
+...........rn..nt...
+.............
+...............................................................
+........].....t.........:.........................................................................................[.........].....t....i...............t...........................................
+......................:.........................................................................]....p.........................p.....p..........................................................................................
+.............
+.............
+................................................................ttp:...r...i....i...r..............r..................:.............ttp:...r...i....i..i.....t................p.................ttp:.....p..i....i
+=================== dod zip: sha256sum of the .p7b files we downloaded ===================
+7257ea051ac0c5c9b66eafc0e36cf959e68f4cfa4ba7d867b01c5dea1c22b963  dod/Certificates_PKCS7_v5_14_DoD.der.p7b
+a001441952b76a72d2d09303a0717c7ec92b360295cdcafee17a4fc78571b8f2  dod/Certificates_PKCS7_v5_14_DoD.pem.p7b
+ccdb7838800efe9f8b0074b82bf9eb5ed8c1792033f13354380b3f74e5372c07  dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_3.der.p7b
+cf04cc76ad6eca1d20487b83d936a73e7dcb5f3051cd9d3b7091d0c9acd59ff3  dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_4.der.p7b
+6a1481f0c0e4ae6734dfe50d7ba25c35ca0bb56127e96c99a2d9371be3859a1d  dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_5.der.p7b
+9b86987ffebf3376490ff5a2f7106baea8b1cace2158bdd02ad088e145fa60b4  dod/Certificates_PKCS7_v5_14_DoD_DoD_Root_CA_6.der.p7b
+=================== wcf zip: README.txt ===================
+.............................................................................................................
+.
+..rti.i..t...................
+.
+.............................................................................................................
+.
+.i....n..r..ti.n:.
+.
+.....tr..t.r.....t....i...n.......r..i....t..t...nt.in...rti.i..t...in.t.i....n...........t.i..p.tt.rn:.
+.
+..rti.i..t...p.....[..n......r.i.n].[.r..p].[....r..p.in..r..ti.n].[.n...in.].[.i...t.p.].
+.
+...r.:.
+.......n......r.i.n..i..........r.i.n.i..nti.i..ti.n.n....r....t.....r......r..in.r..........
+......r..p..i..............rti.i..t...r..pin....i...i...it..r.............................r......
+.........r..p.in..r..ti.n..i.....iti.n.....t.i.......t...i......t....t....i.....nt.in....it..t......t.......r.in.t.....
+......n...in...i..t....n...in..............in.t....i....n..i...it..r...r..r.p....
+......i...t.p...i..t....i.....t.n.i.n...i......t..it..t.....nt.nt.....t....i....
+.
+...r..i.....p..i....i.....i.....pp.rt..t.....ri.i..ti.n....t.i....n..........i.....nt.in.............t...i.....nt.in....
+p...........i.............in.......in.t.i....n.....n.........n..i.it......i.n......t.................i.nin...r...nti....
+.....tr..t.r.....it...i...n............t.i..p.tt.rn:.
+.
+..rti.i..t...p.....[..n......r.i.n].[.r..p]........
+.
+...r.:.
+.......n......r.i.n..i..........r.i.n.i..nti.i..ti.n.n....r....t.....r......r..in.r..........
+......r..p..i..............rti.i..t...r..pin....i...i...it..r.............................r......
+.
+..ri.i..ti.n:.
+.
+.
+.....ri...t.i.........p.......p......p.r..r..t.........in...t.p.:.
+.
+.
+......t.r.in..t........print..n.t..........t.....n..r...i...t....i.n.r.....i.......t....ir.t...............in.p.....rti.i..t.....in..t.........in.......n.:.
+.p.n..........in...............in.p..........t..i....r...in..rprint..n...t.
+.
+..ri...t..t.t.....tp.t.i..nti.i.........r..t.....n..t..t.t...i....r..n........t..in....r..i..nti........r.....p......tp.t...r....i.n.r.i.......n..r........t..............:.
+.
+......t...................rn..nt.........................t......
+i....r...................rn..nt.........................t......
+......in..rprint...:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:..:...
+.
+.
+.....ri...t.........in..rprint....t..........t....i..nti.i...in..t.p......in.t.t.........p..t....t..ttp.:...r...i....i.:.
+.
+.......t.t.......r..t.in.i..t...in..t.p.........................r...t....i.t..........i.t.....p....ti........n....i........it......ti.n..
+....i.....i....t...i...t.....rti.i..t..
+....r....t..t.....tt......t.....rti.i..t..p.....n....ri...t..t.t....i.t...........rti.i..t...in..rprint...t.....t...........tp.t.in..t.p..........
+.
+.
+.....ri...t..t..n...t..........t..n...n......r.in.t.......r.t....i.nin....rti.i..t...r..pr...nt.in.t.................in.p....i.....in..t.........in.......n.:.
+.p.n.....r..p......n..r.....rt.i.................in.p......p.n....p......print...rt...n...t.
+.
+..ri...t..t.t.....tp.t...t.....t.....tp.t..r....t.p...........r....i.nin....rti.i..t.....inin...i..................t.........t.....:.
+.
+......t..................rn..nt.........................t......
+i....r..................rn..nt.........................t......
+.
+......t..................rn..nt..................................
+i....r..................rn..nt.........................t......
+.
+..n.ir..t..t..n...t.....rti.i..t....r...i.t......n.........t.....i....r..n........t..in..........r..i..nti......n...n......r.in.t......i....r...t.....t..........t.....ntr...n........t.i...i...r.nt...
+.
+.
+.....ri...t...........i.n.t.r...n...rti.i..t............................in..t.........in.......n.:.
+.
+.n........:.
+...p.n......i......ri....in...rti.i..t...........................in..r..........i.................in.p......................
+.
+..ri...t.........in....tp.t:.
+..ri.i..ti.n............
+.
+.
+.n..in..:.
+...p.n......i......ri....in...rti.i..t...........................in..r..........i.................in.p..........ni.................
+.
+..ri...t.........in....tp.t:.
+..ri.i..ti.n............
+.
+.
+.n..in....:.
+.
+..ri...t....i.n.t.r...n.t.........i..:.
+...p.n......i......ri....in...rti.i..t...........................in..r..........i.................in.p...
+.
+..ri...t.........in....tp.t:.
+..ri.i..ti.n............
+.
+...n...r.......i....i.t...in.t.....tp.t....t....p.n......i......ri........n.....n.r.t..............:.
+....rt.ti........i...................
+.
+..ri...t..t.t.....tp.t...t.....t.........i.t.....r.t....i...in.t.....rti.i..t...........................p.n......i......ri.....tp.t..
+.
+.
+.............................................................................................................
+.
+.....:.
+.
+.p.n...........p.rt......rti.i..t...t......n..t.n.t........i.....r.........n..p.n.......i....n...........................p.........t.........in.......n.:.
+.p.n....p......in...rti.i..t.....................r.p....in..r....r..print...rt.....t..................p...
+.
+..r...r....t.i....in.tr..ti.n...in....r...ttin...t.rt....it...ir......n..in.....i....n...r.........r......n............it....n.....r.........r....r.......i.....ir....
+=================== wcf zip: the .sha256 file (non-printable bytes shown as dots) ===================
+......................i...........................................................................................................rti.i..t.....................r.p...
+....................................................................rti.i..t...................p...p...
+....................................................................rti.i..t............................nt.r...i.t.........r.p...
+....................................................................rti.i..t..............................t........r.p...
+.........................................................................t.t.
+..
+...................................].....................
+...........rn..nt...
+.............
+............................................................................................
+...........rn..nt...
+.............
+....................
+.............................................................................
+..................:.....i..........:.........]...............n.....................:...................................[..........t........
+............................:.......................t.........................i.........................................................................p.....p.........:..................ttp:...r...i....i...r.................r........................................................r..............................................ttp:...r...i....i...i.n.................r...............ttp:.....p..i....i.................i.....tt..tr...i...i....................................................
+.......
+......................................r........:.......p.....
+............t...................
+..............................................p..........................................................................].............................................................................................[.....................
+...........rn..nt...
+.............
+............................t......................................].....................
+...........rn..nt...
+.............
+...............................................................
+........].....t.........:.........................................................................................[.........].....t....i...............t...........................................
+......................:.........................................................................]....p.........................p.....p..........................................................................................
+.............
+.............
+................................................................ttp:...r...i....i...r..............r..................:.............ttp:...r...i....i..i.....t................p.................ttp:.....p..i....i......................
+....................................................r.........
+............................i........t................................................................................................
+=================== wcf zip: sha256sum of the .p7b files we downloaded ===================
+940e56fee31008ad7501f95ae58ed5bb40cce94639b69fdbc3bb052a8a589fd2  wcf/Certificates_PKCS7_v5_17_WCF.der.p7b
+354c37e0bdc14f1bfa6ce9d1cb796f07a0f2e30a9563a3e3a924c72a9d0e7bd9  wcf/Certificates_PKCS7_v5_17_WCF.pem.p7b
+906222cf5be186674c982325b25bfec37b963913ea7ee4b7f129617748f15fcb  wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Intermediate_CA_1.der.p7b
+7aeab8b48472f795ee7182b288cdcab2f0feafd20e09e1f5bfa81a898ab0d5a2  wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
+===== [dod] certificates in DoD_CAs.crt: 49
+ROOT expired=no  ends=Jan 24 16:36:17 2053 GMT | CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+     SHA256 2A:5E:41:AC:A9:3D:F7:CC:49:6D:23:69:B7:A0:A0:37:04:5D:50:2F:1A:BA:AF:76:97:5F:C0:7C:66:60:CF:93
+     SHA1   D3:7E:CF:61:C0:B4:ED:88:68:1E:F3:63:0C:4E:2F:C7:87:B3:7A:EF
+ROOT expired=no  ends=Jun 14 17:17:27 2041 GMT | CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+     SHA256 1F:4E:DE:9D:C2:A2:41:F6:52:1B:F5:18:42:4A:CD:49:EB:E8:44:20:E6:9D:AF:5B:AC:57:AF:1F:8E:E2:94:A9
+     SHA1   4E:CB:5C:C3:09:56:70:45:4D:A1:CB:D4:10:FC:92:1F:46:B8:56:4B
+ROOT expired=no  ends=Jul 25 19:48:23 2032 GMT | CN=DoD Root CA 4,OU=PKI,OU=DoD,O=U.S. Government,C=US
+     SHA256 55:9A:51:89:45:2B:13:F8:23:3F:00:22:36:3C:06:F2:6E:3C:51:7C:1D:4B:77:44:50:35:95:9D:F3:24:4F:74
+     SHA1   B8:26:9F:25:DB:D9:37:EC:AF:D4:C3:5A:98:38:57:17:23:F2:D0:26
+ROOT expired=no  ends=Dec 30 18:46:41 2029 GMT | CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+     SHA256 B1:07:B3:3F:45:3E:55:10:F6:8E:51:31:10:C6:F6:94:4B:AC:C2:63:DF:01:37:F8:21:C1:B3:C2:F8:F8:63:D2
+     SHA1   D7:3C:A9:11:02:A2:20:4A:36:45:9E:D3:22:13:B4:67:D7:CE:97:FB
+SUB  expired=no  ends=Jan 22 18:26:58 2031 GMT | CN=DOD SW CA-85,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 22 18:20:32 2031 GMT | CN=DOD SW CA-84,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 19:05:07 2031 GMT | CN=DOD SW CA-83,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 19:03:30 2031 GMT | CN=DOD SW CA-82,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 14 15:48:18 2029 GMT | CN=DOD SW CA-77,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 14 15:44:56 2029 GMT | CN=DOD SW CA-76,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Dec  6 17:13:49 2028 GMT | CN=DOD SW CA-75,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 16:05:29 2029 GMT | CN=DOD SW CA-74,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jul 19 13:59:26 2027 GMT | CN=DOD SW CA-69,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jul 19 13:56:48 2027 GMT | CN=DOD SW CA-68,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  9 13:58:25 2027 GMT | CN=DOD SW CA-67,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  9 13:57:18 2027 GMT | CN=DOD SW CA-66,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Mar 31 13:41:24 2025 GMT | CN=DOD SW CA-61,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 5,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Apr  2 13:34:49 2025 GMT | CN=DOD SW CA-60,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 19:01:56 2031 GMT | CN=DOD ID CA-81,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 19:00:12 2031 GMT | CN=DOD ID CA-80,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:57:37 2031 GMT | CN=DOD ID CA-79,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:55:56 2031 GMT | CN=DOD ID CA-78,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 16:03:49 2029 GMT | CN=DOD ID CA-73,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 16:02:26 2029 GMT | CN=DOD ID CA-72,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Dec  6 17:12:15 2028 GMT | CN=DOD ID CA-71,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 16:00:08 2029 GMT | CN=DOD ID CA-70,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  2 14:11:23 2027 GMT | CN=DOD ID CA-65,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  2 14:09:37 2027 GMT | CN=DOD ID CA-64,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Apr  7 13:55:54 2027 GMT | CN=DOD ID CA-63,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  2 14:07:31 2027 GMT | CN=DOD ID CA-62,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Apr  2 13:38:32 2025 GMT | CN=DOD ID CA-59,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:47:43 2031 GMT | CN=DOD EMAIL CA-81,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:45:26 2031 GMT | CN=DOD EMAIL CA-80,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:42:03 2031 GMT | CN=DOD EMAIL CA-79,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:39:03 2031 GMT | CN=DOD EMAIL CA-78,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 15:58:04 2029 GMT | CN=DOD EMAIL CA-73,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 15:54:35 2029 GMT | CN=DOD EMAIL CA-72,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Dec  6 17:10:24 2028 GMT | CN=DOD EMAIL CA-71,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=May 15 15:51:56 2029 GMT | CN=DOD EMAIL CA-70,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  9 13:55:26 2027 GMT | CN=DOD EMAIL CA-65,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  2 14:05:19 2027 GMT | CN=DOD EMAIL CA-64,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  2 14:02:21 2027 GMT | CN=DOD EMAIL CA-63,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jun  9 13:51:38 2027 GMT | CN=DOD EMAIL CA-62,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Apr  2 13:37:25 2025 GMT | CN=DOD EMAIL CA-59,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:35:28 2031 GMT | CN=DOD DERILITY CA-6,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 23 18:32:20 2031 GMT | CN=DOD DERILITY CA-5,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Sep 25 15:40:52 2029 GMT | CN=DOD DERILITY CA-4,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Sep 25 15:37:49 2029 GMT | CN=DOD DERILITY CA-3,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 6,OU=PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Jan 20 14:55:37 2027 GMT | CN=DOD DERILITY CA-1,OU=PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD Root CA 3,OU=PKI,OU=DoD,O=U.S. Government,C=US
+----- [dod] chain test: do all SUB certificates chain to the ROOT certificates above? (dates ignored)
+[dod] chain OK: 45, NO CHAIN: 0
+===== [wcf] certificates in DoD_WCF_CAs.crt: 13
+ROOT expired=no  ends=Dec 30 19:47:33 2030 GMT | CN=DoD WCF Root CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+     SHA256 9B:52:12:D9:2D:07:3B:1D:5E:8D:67:2E:94:D1:FB:47:2F:46:D1:5A:EA:2E:E4:D1:31:E5:C6:43:6B:74:B8:6E
+     SHA1   CA:73:85:6F:1B:D2:80:83:6E:B7:E0:39:FB:85:9E:71:5F:87:C6:34
+SUB  expired=no  ends=Dec 29 19:07:07 2030 GMT | CN=DoD WCF Intermediate CA 2,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Root CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=no  ends=Feb  2 14:21:34 2029 GMT | CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Root CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:47:21 2025 GMT | CN=DoD WCF Signing CA 9,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:45:37 2025 GMT | CN=DoD WCF Signing CA 8,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:43:30 2025 GMT | CN=DoD WCF Signing CA 7,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:41:19 2025 GMT | CN=DoD WCF Signing CA 6,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:39:40 2025 GMT | CN=DoD WCF Signing CA 5,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:36:39 2025 GMT | CN=DoD WCF Signing CA 4,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:33:34 2025 GMT | CN=DoD WCF Signing CA 3,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:31:34 2025 GMT | CN=DoD WCF Signing CA 2,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:49:27 2025 GMT | CN=DoD WCF Signing CA 10,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+SUB  expired=YES ends=Jul  7 15:26:58 2025 GMT | CN=DoD WCF Signing CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US | issuer: CN=DoD WCF Intermediate CA 1,OU=WCF PKI,OU=DoD,O=U.S. Government,C=US
+----- [wcf] chain test: do all SUB certificates chain to the ROOT certificates above? (dates ignored)
+[wcf] chain OK: 12, NO CHAIN: 0
+[discover] done
 
-sanity check below
+
+
+dod-cert-updater logs below
+
 Downloading DoD certs...
 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz
 fetch https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz
@@ -55,4 +434,6 @@ Archive:  wcf.zip
   inflating: wcf/Certificates_PKCS7_v5_17_WCF_DoD_WCF_Root_CA_1.der.p7b
   inflating: wcf/DoD_PKE_CA_chain.pem
   inflating: wcf/README.txt
-FAIL [dod]: only 49 certificates, the minimum is 9999
+Patching dod-certs configmap...
+configmap/dod-certs patched (no change)
+Done.
