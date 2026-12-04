@@ -1,0 +1,208 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dod-cert-updater
+  namespace: cert-manager
+spec:
+  schedule: "0 2 * * *" # run every night
+  # schedule: "*/2 * * * *" # run every 2 minutes
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3 # keep last 3 jobs
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1 # retry once then fail
+      activeDeadlineSeconds: 300
+      template:
+        spec:
+          serviceAccountName: dod-cert-updater
+          restartPolicy: Never
+          securityContext:
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: dod-cert-updater
+              image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/standard-tools:1.6.5
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 64Mi
+                limits:
+                  cpu: 250m
+                  memory: 128Mi
+              env:
+                - name: NAMESPACE
+                  valueFrom:
+                    fieldRef:
+                      fieldPath: metadata.namespace
+                - name: MIN_DOD_CERTS
+                  value: "39"
+                - name: MIN_WCF_CERTS
+                  value: "10"
+                - name: MAX_DROP_PERCENT
+                  value: "20"
+                - name: EXPIRED_IS_FATAL
+                  value: "false"
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -euo pipefail
+
+                  WORK=/work
+                  mkdir -p $WORK
+                  cd $WORK
+
+                  echo "Downloading DoD certs..."
+
+                  apk add --no-cache curl openssl unzip kubectl
+                  curl -fsSLo dod.zip https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_DoD.zip
+                  curl -fsSLo wcf.zip https://dl.dod.cyber.mil/wp-content/uploads/pki-pke/zip/unclass-certificates_pkcs7_WCF.zip
+                  mkdir -p dod wcf
+                  unzip -j dod.zip -d dod
+                  unzip -j wcf.zip -d wcf
+                  openssl pkcs7 -print_certs -inform der -in dod/*DoD.der.p7b -out DoD_CAs.crt
+                  openssl pkcs7 -print_certs -inform der -in wcf/*WCF.der.p7b -out DoD_WCF_CAs.crt
+
+                  : "${MIN_DOD_CERTS:?MIN_DOD_CERTS must be set}"
+                  : "${MIN_WCF_CERTS:?MIN_WCF_CERTS must be set}"
+                  MAX_DROP_PERCENT="${MAX_DROP_PERCENT:-20}"
+                  EXPIRED_IS_FATAL="${EXPIRED_IS_FATAL:-false}"
+
+                  # How many certificates the live ConfigMap holds today (0 if it is empty or cannot be read)
+                  current_count() {
+                    data=$(kubectl get configmap dod-certs --namespace="$NAMESPACE" -o "jsonpath={.data.$1}" 2>/dev/null) || {
+                      echo "WARN: could not read the current dod-certs ConfigMap, skipping the drop check" >&2
+                      data=""
+                    }
+                    printf '%s\n' "$data" | grep -c 'BEGIN CERTIFICATE' || true
+                  }
+
+                  # sanity_check <file> <name> <minimum count> <key in the ConfigMap>
+                  sanity_check() {
+                    file="$1"; name="$2"; min="$3"; key="$4"
+
+                    if [ ! -s "$file" ]; then echo "FAIL [$name]: file is missing or empty"; return 1; fi
+
+                    rm -rf "chk-$name"; mkdir "chk-$name"
+                    awk -v d="chk-$name" '
+                      /-----BEGIN CERTIFICATE-----/ { n++; f = sprintf("%s/c%03d.pem", d, n) }
+                      f { print > f }
+                      /-----END CERTIFICATE-----/ { f = "" }' "$file"
+
+                    total=$(ls "chk-$name" | wc -l)
+                    if [ "$total" -eq 0 ]; then echo "FAIL [$name]: no certificates found in the file"; return 1; fi
+
+                    bad=0; expired=0
+                    for c in chk-$name/*.pem; do
+                      if ! openssl x509 -in "$c" -noout >/dev/null 2>&1; then bad=$((bad + 1)); continue; fi
+                      openssl x509 -in "$c" -noout -checkend 0 >/dev/null 2>&1 || expired=$((expired + 1))
+                    done
+                    if [ "$bad" -gt 0 ]; then echo "FAIL [$name]: $bad of $total certificates could not be read"; return 1; fi
+
+                    if [ "$total" -lt "$min" ]; then
+                      echo "FAIL [$name]: only $total certificates, the minimum is $min"; return 1
+                    fi
+
+                    current=$(current_count "$key")
+                    if [ "$current" -gt 0 ]; then
+                      allowed=$(( current * (100 - MAX_DROP_PERCENT) / 100 ))
+                      if [ "$total" -lt "$allowed" ]; then
+                        echo "FAIL [$name]: $total certificates, but the live ConfigMap has $current and the largest allowed drop is ${MAX_DROP_PERCENT}%"
+                        return 1
+                      fi
+                    fi
+
+                    if [ "$expired" -gt 0 ]; then
+                      if [ "$EXPIRED_IS_FATAL" = "true" ]; then
+                        echo "FAIL [$name]: $expired expired certificate(s)"; return 1
+                      fi
+                      echo "WARN [$name]: $expired expired certificate(s) in the download"
+                    fi
+
+                    echo "OK [$name]: $total certificates (live ConfigMap has $current, minimum $min)"
+                  }
+
+                  sanity_check DoD_CAs.crt dod "$MIN_DOD_CERTS" 'DoD_CAs\.crt' || exit 1
+                  sanity_check DoD_WCF_CAs.crt wcf "$MIN_WCF_CERTS" 'DoD_WCF_CAs\.crt' || exit 1
+
+                  PINNED=/pinned/dod-root-fingerprints.txt
+
+                  if ! grep -Eqi '^([0-9A-F]{2}:){31}[0-9A-F]{2}$' "$PINNED" 2>/dev/null; then
+                    echo "FAIL: pinned fingerprint list is missing or has no valid fingerprints"
+                    exit 1
+                  fi
+
+                  verify_bundle() {
+                    bundle="$1"; name="$2"
+                    rm -rf "split-$name"; mkdir "split-$name"
+                    awk -v d="split-$name" '
+                      /-----BEGIN CERTIFICATE-----/ { n++; f = sprintf("%s/c%03d.pem", d, n) }
+                      f { print > f }
+                      /-----END CERTIFICATE-----/ { f = "" }' "$bundle"
+
+                    total=$(ls "split-$name" | wc -l)
+                    if [ "$total" -eq 0 ]; then echo "FAIL [$name]: no certificates found"; return 1; fi
+
+                    : > "roots-$name.pem"
+                    roots=0
+                    for c in split-$name/*.pem; do
+                      subj=$(openssl x509 -in "$c" -noout -subject -nameopt RFC2253)
+                      iss=$(openssl x509 -in "$c" -noout -issuer -nameopt RFC2253)
+                      if [ "${subj#subject=}" = "${iss#issuer=}" ]; then
+                        fp=$(openssl x509 -in "$c" -noout -fingerprint -sha256 | cut -d= -f2)
+                        if grep -qix "$fp" "$PINNED"; then
+                          cat "$c" >> "roots-$name.pem"
+                          roots=$((roots + 1))
+                        else
+                          echo "FAIL [$name]: self-signed certificate is not in the pinned list: $fp ($subj)"
+                          return 1
+                        fi
+                      fi
+                    done
+                    if [ "$roots" -eq 0 ]; then echo "FAIL [$name]: no pinned root found in the download"; return 1; fi
+
+                    for c in split-$name/*.pem; do
+                      subj=$(openssl x509 -in "$c" -noout -subject -nameopt RFC2253)
+                      iss=$(openssl x509 -in "$c" -noout -issuer -nameopt RFC2253)
+                      [ "${subj#subject=}" = "${iss#issuer=}" ] && continue
+                      if ! openssl verify -no_check_time -CAfile "roots-$name.pem" -untrusted "$bundle" "$c" >/dev/null 2>&1; then
+                        echo "FAIL [$name]: does not chain to a pinned root: $subj"
+                        return 1
+                      fi
+                    done
+                    echo "OK [$name]: $total certificates, $roots pinned root(s), all chain to them"
+                  }
+
+                  verify_bundle DoD_CAs.crt dod || exit 1
+                  verify_bundle DoD_WCF_CAs.crt wcf || exit 1
+
+                  echo "Patching dod-certs configmap..."
+
+                  kubectl create configmap dod-certs \
+                    --namespace="$NAMESPACE" \
+                    --from-file=DoD_CAs.crt=/work/DoD_CAs.crt \
+                    --from-file=DoD_WCF_CAs.crt=/work/DoD_WCF_CAs.crt \
+                    --dry-run=client -o json |
+                    kubectl patch configmap dod-certs \
+                      --namespace="$NAMESPACE" \
+                      --type merge \
+                      --patch-file=/dev/stdin
+
+                  echo "Done."
+              volumeMounts:
+                - name: work
+                  mountPath: /work
+                - name: pinned-roots
+                  mountPath: /pinned
+                  readOnly: true
+          volumes:
+            - name: work
+              emptyDir: {}
+            - name: pinned-roots
+              configMap:
+                name: dod-root-fingerprints
