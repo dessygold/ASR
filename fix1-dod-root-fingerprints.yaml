@@ -1,0 +1,33 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: dod-root-fingerprints
+  namespace: cert-manager
+  # IMPORTANT: do NOT add the label dsop-certs: enabled to this ConfigMap.
+  # That label makes the Bundle treat it as certificates and would break the bundle.
+data:
+  dod-root-fingerprints.txt: |
+    # SHA-256 fingerprints of the DoD roots we trust, one per line, exactly as printed by:
+    #   openssl x509 -noout -fingerprint -sha256
+    # Every change to this file needs a merge request with two reviewers and a note saying
+    # which independent source each fingerprint was checked against.
+    #
+    # ---- DoD bundle (unclass-certificates_pkcs7_DoD.zip) ----
+    # DoD Root CA 3. SHA-1 D7:3C:A9:11:02:A2:20:4A:36:45:9E:D3:22:13:B4:67:D7:CE:97:FB matches the STIG listing.
+    B1:07:B3:3F:45:3E:55:10:F6:8E:51:31:10:C6:F6:94:4B:AC:C2:63:DF:01:37:F8:21:C1:B3:C2:F8:F8:63:D2
+    # DoD Root CA 4. SHA-1 B8:26:9F:25:DB:D9:37:EC:AF:D4:C3:5A:98:38:57:17:23:F2:D0:26 matches the STIG listing.
+    55:9A:51:89:45:2B:13:F8:23:3F:00:22:36:3C:06:F2:6E:3C:51:7C:1D:4B:77:44:50:35:95:9D:F3:24:4F:74
+    # DoD Root CA 5. SHA-1 4E:CB:5C:C3:09:56:70:45:4D:A1:CB:D4:10:FC:92:1F:46:B8:56:4B matches the STIG listing.
+    1F:4E:DE:9D:C2:A2:41:F6:52:1B:F5:18:42:4A:CD:49:EB:E8:44:20:E6:9D:AF:5B:AC:57:AF:1F:8E:E2:94:A9
+    # DoD Root CA 6. SHA-1 D3:7E:CF:61:C0:B4:ED:88:68:1E:F3:63:0C:4E:2F:C7:87:B3:7A:EF matches the STIG listing
+    # and the DoD PKI Management website (checked by the codeowner 2026-12-03).
+    2A:5E:41:AC:A9:3D:F7:CC:49:6D:23:69:B7:A0:A0:37:04:5D:50:2F:1A:BA:AF:76:97:5F:C0:7C:66:60:CF:93
+    #
+    # ---- WCF bundle (unclass-certificates_pkcs7_WCF.zip) ----
+    # DoD WCF Root CA 1. SHA-1 CA:73:85:6F:1B:D2:80:83:6E:B7:E0:39:FB:85:9E:71:5F:87:C6:34
+    # matches the DoD PKI Management website (checked by the codeowner 2026-12-03).
+    # Also verified 2026-12-03 through DISA's signed hash file: the S/MIME signature on
+    # Certificates_PKCS7_v5_17_WCF.sha256 verifies under DoD Root CA 6 (pinned above), and the
+    # hash of Certificates_PKCS7_v5_17_WCF.der.p7b (the file this root comes from) matches the
+    # signed list (940e56fe...89fd2).
+    9B:52:12:D9:2D:07:3B:1D:5E:8D:67:2E:94:D1:FB:47:2F:46:D1:5A:EA:2E:E4:D1:31:E5:C6:43:6B:74:B8:6E
