@@ -1,123 +1,18 @@
-DOD WCF ROOT CA 1
-Certificate Subject DN
-CN=DOD WCF ROOT CA 1,OU=WCF PKI,OU=DOD,O=U.S. GOVERNMENT,C=US
-Certificate in Base64 encoded format
-Root Certificates can not be directly downloaded.
-Certificate Contents
-Certificate:
-  Data:
-    Version: 3
-      Serial Number: 0x01
-      Signature Algorithm: SHA256withRSA - 1.2.840.113549.1.1.11
-      Issuer: CN=DOD WCF ROOT CA 1,OU=WCF PKI,OU=DOD,O=U.S. GOVERNMENT,C=US
-      Validity:
-        Not Before: 2015-11-09 19:47:33 GMT
-        Not  After: 2030-12-30 19:47:33 GMT
-      Subject: CN=DOD WCF ROOT CA 1,OU=WCF PKI,OU=DOD,O=U.S. GOVERNMENT,C=US
-      Subject Public Key Info:
-        Algorithm: RSA - 1.2.840.113549.1.1.1
-          Public Key:
-            Exponent: 65537
-            Public Key Modulus:
-00:C6:70:38:DC:9E:BE:58:E7:99:3D:42:01:67:E8:31:FC:11:E7:6C:51:E1:37:62:7A:07:DB:D6:9C:86:53:DC:A1:07:4F:97:6A:7C:64:A0:85:C5:E9:07:6F:3F:B3:FD:21:4D:A8:F3:A5:CE:CD:7E:52:27:46:A5:0E:9D:7B:83:66:09:27:1B:B2:F6:44:74:DB:E3:01:EC:7C:6C:22:92:02:60:FE:14:AC:39:0D:96:CA:A0:42:4A:C3:0E:F3:CA:05:10:27:56:16:41:7A:56:AD:F3:C9:62:BD:A5:15:2B:C5:30:5E:30:52:50:DA:AF:8A:B4:57:A2:C3:87:8D:A3:65:CE:4E:B1:46:18:3D:AD:15:9A:4B:6B:3C:C0:F7:08:3B:6F:AC:BA:C8:87:52:F3:0C:A0:92:8B:02:FD:16:6A:54:0F:7C:59:64:A3:A3:CE:14:50:66:3B:F1:01:DF:EE:D3:A4:06:52:3F:90:51:AB:BC:7E:E8:54:05:A2:64:8C:4B:5F:7D:51:B1:A9:4B:46:28:32:FA:24:71:7A:38:C3:68:E1:C1:1B:4D:C7:17:0C:88:F2:11:D4:2F:84:6D:33:BA:B1:1D:CA:B9:31:B8:0B:A0:16:77:AF:61:BB:47:34:52:90:99:23:B5:3F:FC:F6:7D:E5:E9:16:34:14:78:85:8F
-      Extensions:
-        Identifier: Subject Key Identifier: - 2.5.29.14
-          Critical: no
-          Key Identifier:
-07:93:CE:E0:E1:DB:56:86:CE:3B:C1:B9:F7:0F:CA:7F:8E:0A:D3:C3
-        Identifier: Key Usage:
-          keyCertSign
-          cRLSign
-        Identifier: Basic Constraints: - 2.5.29.19
-          Critical: yes
-          Is CA: yes
-          Path Length Constraints: UNLIMITED
-        Identifier: Policy Constraints: - 2.5.29.36
-          Critical: unknown
-          Require Explicit Policy:
-          Inhibit Policy Mapping:
-        Identifier: Authority Key Identifier: - 2.5.29.35
-          Critical: unknown
-          Key Identifier:
-        Identifier: Certificate Policies: - 2.5.29.32
-          Critical: unknown
-          Value:
-            
-        Identifier: Issuer Alternative Name: - 2.5.29.18
-          Critical: unknown
-          Issuer Names:
-        Identifier: CRLDistributionPoints: - 2.5.29.31
-          Critical: unknown
-          Value:
-        Signature:
-          Algorithm: SHA256withRSA - 1.2.840.113549.1.1.11
-            Signature:
-70:25:0F:8B:23:AA:05:A6:33:D2:60:67:51:E3:06:C6:92:71:C5:8F:22:13:8C:FF:B5:6E:DC:69:3A:F8:1B:D4:EB:01:A3:58:54:69:7E:AE:AF:AD:9B:B4:08:B1:EA:07:30:57:F1:6F:E4:8C:F2:2E:09:87:0C:F0:29:83:44:E4:C8:86:CD:DA:15:58:F5:91:31:78:44:26:08:A0:CE:7C:5D:83:92:4D:EF:0F:D1:68:1C:BD:4F:7E:BA:C1:47:CD:F8:71:03:62:D1:88:AE:95:09:A2:C4:8F:3C:EF:56:24:06:99:7A:A0:6D:EE:15:1C:A5:02:E6:17:AE:73:1F:94:DB:1B:6F:5E:9E:BB:94:BF:95:BF:D2:A5:2A:A7:DD:B8:C0:68:57:55:64:C5:BE:6F:3E:A2:80:EB:A8:56:44:59:E8:A0:ED:F1:AB:1E:61:5D:52:25:40:1A:B0:A9:A5:97:9C:F4:12:46:F9:AD:95:6B:05:E9:05:35:FA:35:86:33:96:F0:27:1F:0E:AE:F0:2B:80:76:BF:1B:B2:E7:19:80:E8:8B:2E:F1:03:D0:37:AE:C3:17:07:A8:B8:F9:66:C9:02:13:ED:17:18:38:74:63:3B:75:B7:DE:28:06:17:72:4D:9F:EB:A9:B2:1E:D2:C9:7A:CE:9C:E2:E1:B4:9E:4B
-Certificate Fingerprints
-MD2: 564153A7935F18D2F6B911BE9DF2F211
-MD5: 37C8B937A5329CFAF74DDFF84264194E
-SHA-1: CA73856F1BD280836EB7E039FB859E715F87C634
+update docs/DEPLOYMENT.md
+Open  Task created 3 months ago by Tyler Greene
+Summary
+update DEPLOYMENT.md with details of configuration, integration with other applications, authentication, stateful data storage, terraform module details (if applicable), deployment process, etc.
 
+Definition of done
+prerequisite infrastructure/configurations required to deploy
+deployed configuration to our systems
+networking requirements
+security considerations
+authentication configuration (if applicable)
+stateful data configuration (if applicable)
+integrations with other systems/applications/components
+upgrade process identified
+Notes
+These docs should be fairly substantial. They are intended to provide a record of how this application deploys and what is required to maintain it. This documentation will provide other team members a starting point when conducting cross-training.
 
-
-
-DOD ROOT CA 6
-Certificate Subject DN
-CN=DOD ROOT CA 6,OU=PKI,OU=DOD,O=U.S. GOVERNMENT,C=US
-Certificate in Base64 encoded format
-Root Certificates can not be directly downloaded.
-Certificate Contents
-Certificate:
-  Data:
-    Version: 3
-      Serial Number: 0x01
-      Signature Algorithm: SHA384withRSA - 1.2.840.113549.1.1.12
-      Issuer: CN=DOD ROOT CA 6,OU=PKI,OU=DOD,O=U.S. GOVERNMENT,C=US
-      Validity:
-        Not Before: 2023-01-24 16:36:17 GMT
-        Not  After: 2053-01-24 16:36:17 GMT
-      Subject: CN=DOD ROOT CA 6,OU=PKI,OU=DOD,O=U.S. GOVERNMENT,C=US
-      Subject Public Key Info:
-        Algorithm: RSA - 1.2.840.113549.1.1.1
-          Public Key:
-            Exponent: 65537
-            Public Key Modulus:
-00:BC:A8:1B:BE:D3:0E:75:3A:41:BC:7F:0D:D1:78:74:BF:8A:D7:29:F4:01:05:0B:81:13:C2:E9:AD:7F:09:52:FA:D9:B1:05:4D:EE:94:93:C0:4C:81:C2:FD:30:8E:83:A4:E4:B2:F8:A3:BF:0B:7C:44:97:66:80:E5:10:8F:5B:BF:F8:F1:28:E8:2E:ED:80:18:0C:E6:DD:11:47:79:18:08:52:36:8F:5B:51:39:B2:78:5D:51:44:68:B9:4A:24:5F:64:CA:D0:9E:83:BF:1C:67:FB:E5:1B:9E:6D:50:24:E5:84:05:5A:D3:D1:41:FA:9F:58:95:7E:53:36:3B:EF:13:9E:FB:80:1F:AF:78:E2:0E:41:D1:76:BA:28:DE:0E:A7:0D:F6:E8:BC:6B:1C:EE:04:9C:0B:23:9A:23:BB:50:B2:B0:1A:D0:67:FC:9E:39:B3:0D:F7:F2:08:B2:F1:53:D8:03:5D:11:56:7A:41:D0:A1:4E:DC:26:85:DB:40:C4:57:B3:95:A8:A8:24:1E:3D:F3:84:C4:E5:A3:78:2B:BE:90:79:AF:6F:CE:68:D0:D4:F9:A7:DB:7B:46:73:35:4D:C2:9C:91:63:B8:4E:CF:9B:FB:49:A9:F0:65:04:C9:EF:19:BA:45:49:13:2E:E1:E3:15:D5:70:7F:4C:74:F3:9B:78:0E:38:68:5D:9E:16:62:46:6A:4F:46:06:34:70:67:82:5D:EB:D2:73:14:48:1C:69:6D:0F:25:98:E7:E1:F8:3E:62:AD:4A:C1:C5:46:0F:60:17:AC:AE:D0:BF:2F:4B:31:40:1C:CE:32:A5:18:6C:CB:A9:37:3D:E5:0E:29:59:3D:CB:9E:A3:D7:CD:77:20:78:15:AB:BD:DF:6A:D6:D7:7F:E3:F4:2F:0A:B7:36:C0:81:80:0F:CE:6B:AE:C1:13:31:75:2D:C9:5C:1F:2B:DD:9B:5C:FC:C2:25:B1:7C:5B:5D:BA:89:31:D5:20:2D:9D:33:19:5A:12:D1:5A:7C:5A:FC:6D:ED:E2:88:AF:DE:06:7D:01:DA:BD:BD:8F:5F:ED:ED:1B:60:67:3A:82:78:16:03:6B:11:B4:B6:F3:5E:E7:87:AD:4B:C3:CD:05:1C:8E:E1:6C:C9:9F:60:86:95:5D:F9:1D:AA:E1:C6:38:E8:FA:AE:E0:95:5C:88:C4:22:75:AF:ED:28:BA:61:FB:F3:57:EB:E1:3E:E6:FC:7E:6E:13:9F:2A:4A:2A:AA:7E:ED:44:8A:1C:6C:7F:87:22:21:FD:00:D0:BE:1A:E6:31:C6:03:00:63:78:26:92:32:C5:25:A0:F8:08:EA:6F:B6:FE:1D:0F:1D:F8:7E:FF:36:69:E9:B1
-      Extensions:
-        Identifier: Subject Key Identifier: - 2.5.29.14
-          Critical: no
-          Key Identifier:
-13:4F:3C:BB:DB:5D:45:29:A5:94:70:B6:DA:AC:9E:4C:E2:2F:C1:0B
-        Identifier: Key Usage:
-          digitalSignature
-          keyCertSign
-          cRLSign
-        Identifier: Basic Constraints: - 2.5.29.19
-          Critical: yes
-          Is CA: yes
-          Path Length Constraints: UNLIMITED
-        Identifier: Policy Constraints: - 2.5.29.36
-          Critical: unknown
-          Require Explicit Policy:
-          Inhibit Policy Mapping:
-        Identifier: Authority Key Identifier: - 2.5.29.35
-          Critical: unknown
-          Key Identifier:
-        Identifier: Certificate Policies: - 2.5.29.32
-          Critical: unknown
-          Value:
-            
-        Identifier: Issuer Alternative Name: - 2.5.29.18
-          Critical: unknown
-          Issuer Names:
-        Identifier: CRLDistributionPoints: - 2.5.29.31
-          Critical: unknown
-          Value:
-        Signature:
-          Algorithm: SHA384withRSA - 1.2.840.113549.1.1.12
-            Signature:
-B6:9C:D9:E1:02:83:D6:37:21:09:0C:FB:6A:7B:A3:AB:21:F0:38:17:83:88:25:D9:03:3D:A6:3A:28:C5:83:FD:0E:B1:9F:99:A9:22:8E:F5:C8:CD:F5:4D:C8:7D:E4:73:38:91:4F:BF:2A:F5:0F:A0:23:96:3A:2C:B8:2C:39:27:58:10:F3:35:D0:FE:91:75:0C:1A:A4:2E:FB:E8:1E:22:54:09:CF:C2:5F:D8:41:E9:7A:FE:63:46:97:6C:0D:52:81:C2:E5:76:3F:7E:90:24:7C:C6:80:98:76:D3:64:CE:EA:A9:D1:C8:0B:B8:6D:BF:24:E7:03:06:97:C5:91:05:AD:D5:8A:C7:E4:8D:15:F0:D8:DF:02:53:B2:E3:F9:FA:EF:86:E4:6C:FF:74:6E:0A:82:2F:ED:5E:14:BF:F6:B8:5D:A5:43:21:16:CE:D4:0C:83:39:71:C1:91:6C:73:70:B2:95:F8:DC:9C:AD:55:BE:B5:4E:6D:13:98:A8:20:AD:D4:3B:75:14:96:FC:81:6D:8E:E7:23:45:B0:F9:F9:C0:FC:35:79:35:CE:10:FE:DB:05:61:66:72:9E:FD:63:13:BF:F6:07:46:7A:35:7F:0C:9E:85:BF:B7:3C:5C:A2:B8:B1:26:A9:71:1F:C5:50:F9:07:87:D7:AA:48:52:97:70:58:D7:4C:12:A6:F0:A9:BD:8B:7C:1B:B0:80:D2:5D:12:D9:E2:DD:AD:85:1B:6D:A5:81:C0:2D:D7:B5:BA:0B:14:3C:5D:BE:F1:09:DD:EF:40:AF:2E:64:E3:E8:47:85:DB:62:60:F6:8D:BF:B1:D5:56:0E:C9:F1:1F:0F:9B:D3:02:4E:4E:C0:E7:82:BF:74:B5:D9:C2:DE:AA:40:B2:3E:35:14:2E:AC:56:0C:64:3E:BF:A3:8D:3E:A6:E6:AE:80:EF:DC:E2:2F:77:02:D1:60:4F:93:99:1A:A3:DE:23:E4:D0:E5:FF:30:AC:BB:94:9E:8C:68:D6:A2:32:1F:FD:31:4F:69:B8:0B:C7:EA:33:4E:F0:8B:A5:19:72:87:85:EB:57:08:1D:22:C4:CE:0E:7C:76:C4:4D:CC:7F:19:18:B3:FA:8B:FA:F9:BF:61:6F:CA:CF:11:4A:7E:57:29:C3:BA:3A:66:21:52:D6:11:A0:7D:98:58:D9:F9:84:77:75:67:39:17:34:0D:57:B0:79:1B:61:BB:42:E5:62:86:CB:6D:31:95:4F:52:82:F3:DF:CF:E7:0D:AD:D1:6D:C9:63:7B:94:0C:8C:CB:03:04:03:B2:AA:9A:D4:2D:F2:92:5E:3D:C8:DB:C7:3C:1D:AA:87:ED:34:AA:E4:DE:E7:29:32:81:C5
-Certificate Fingerprints
-MD2: 2630A77B1DFF751EB3A2F8CF234793BF
-MD5: 2CBA5EA1574EBBC7B887176E700235FC
-SHA-1: D37ECF61C0B4ED88681EF3630C4E2FC787B37AEF
+In the event that the primary maintainer of this application is unavailable, this documentation should provide enough guidance to any member of the team enough context to understand how this application is deployed to our platform.
