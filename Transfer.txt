@@ -1,18 +1,85 @@
-update docs/DEPLOYMENT.md
-Open  Task created 3 months ago by Tyler Greene
-Summary
-update DEPLOYMENT.md with details of configuration, integration with other applications, authentication, stateful data storage, terraform module details (if applicable), deployment process, etc.
-
-Definition of done
-prerequisite infrastructure/configurations required to deploy
-deployed configuration to our systems
-networking requirements
-security considerations
-authentication configuration (if applicable)
-stateful data configuration (if applicable)
-integrations with other systems/applications/components
-upgrade process identified
-Notes
-These docs should be fairly substantial. They are intended to provide a record of how this application deploys and what is required to maintain it. This documentation will provide other team members a starting point when conducting cross-training.
-
-In the event that the primary maintainer of this application is unavailable, this documentation should provide enough guidance to any member of the team enough context to understand how this application is deployed to our platform.
+2026-09-09T13:37:59.920908Z 00O [0KRunning with gitlab-runner 19.2.0 (39acda30)[0;m
+2026-09-09T13:37:59.920926Z 00O [0K  on gitlab-runners-5fcb768db6-7754m xVQzGFX4L, system ID: r_1FNafi1dIURB[0;m
+2026-09-09T13:37:59.920936Z 00O [0K  feature flags: FF_USE_FASTZIP:true, FF_SCRIPT_SECTIONS:true, FF_ENABLE_JOB_CLEANUP:true[0;m
+2026-09-09T13:37:59.920970Z 00O [0K[36;1mResolving secrets[0;m[0;m
+2026-09-09T13:37:59.921157Z 00O section_start:1788961079:prepare_executor
+[0K
+2026-09-09T13:37:59.921163Z 00O+[0K[36;1mPreparing the "kubernetes" executor[0;m[0;m
+2026-09-09T13:37:59.921212Z 00O [32;1mUsing default image[0;m
+2026-09-09T13:37:59.921238Z 00O [0KUsing Kubernetes namespace: runners[0;m
+2026-09-09T13:37:59.921521Z 00O [0KUsing Kubernetes executor with image registry.cdso.army.mil/cdso/containers/approved-base/alpine:3.24 ...[0;m
+2026-09-09T13:37:59.921525Z 00O [0KUsing attach strategy to execute scripts...[0;m
+2026-09-09T13:37:59.921534Z 00O [0KUsing effective pull policy of [Always IfNotPresent] for container init-permissions[0;m
+2026-09-09T13:37:59.921538Z 00O [0KUsing effective pull policy of [Always IfNotPresent] for container build[0;m
+2026-09-09T13:37:59.921551Z 00O [0KUsing effective pull policy of [Always IfNotPresent] for container helper[0;m
+2026-09-09T13:38:00.026645Z 00O section_end:1788961080:prepare_executor
+[0K
+2026-09-09T13:38:00.026741Z 00O+section_start:1788961080:prepare_script
+[0K
+2026-09-09T13:38:00.026747Z 00O+[0K[36;1mPreparing environment[0;m[0;m
+2026-09-09T13:38:00.033389Z 00O [0KUsing FF_USE_POD_ACTIVE_DEADLINE_SECONDS, the Pod activeDeadlineSeconds will be set to the job timeout: 1h0m0s...[0;m
+2026-09-09T13:38:00.063579Z 00E Waiting for pod runners/runner-xvqzgfx4l-project-28829-concurrent-0-k0roeihm to be running on the node ip-10-140-5-149.us-gov-west-1.compute.internal, status is Pending
+2026-09-09T13:38:10.477070Z 01O Running on runner-xvqzgfx4l-project-28829-concurrent-0-k0roeihm via gitlab-runners-5fcb768db6-7754m...
+2026-09-09T13:38:10.477081Z 01O 
+2026-09-09T13:38:10.477109Z 00O section_end:1788961090:prepare_script
+[0K
+2026-09-09T13:38:10.477656Z 00O+section_start:1788961090:get_sources
+[0K
+2026-09-09T13:38:10.477662Z 00O+[0K[36;1mGetting source from Git repository[0;m[0;m
+2026-09-09T13:38:10.977856Z 01O [32;1mGitaly correlation ID: 01M2367G379DS0YN9JJVXKH1FS[0;m
+2026-09-09T13:38:10.977867Z 01O [32;1mFetching changes with git depth set to 20...[0;m
+2026-09-09T13:38:10.977873Z 01O Initialized empty Git repository in /builds/dsop/apps/yace/.git/
+2026-09-09T13:38:10.977875Z 01O [32;1mCreated fresh repository.[0;m
+2026-09-09T13:38:11.478494Z 01O [32;1mChecking out 46482c52 as detached HEAD (ref is main)...[0;m
+2026-09-09T13:38:11.478505Z 01O 
+2026-09-09T13:38:11.478509Z 01O [32;1mSkipping Git submodules setup[0;m
+2026-09-09T13:38:11.478529Z 01O 
+2026-09-09T13:38:11.478572Z 00O section_end:1788961091:get_sources
+[0K
+2026-09-09T13:38:11.479801Z 00O+section_start:1788961091:step_script
+[0K
+2026-09-09T13:38:11.479809Z 00O+[0K[36;1mExecuting "step_script" stage of the job script[0;m[0;m
+2026-09-09T13:38:11.979345Z 01O section_start:1788961091:section_script_step_0[hide_duration=true,collapsed=true]
+[0K[32;1m$ echo "--- checking for required variables"
+2026-09-09T13:38:11.979356Z 01O set -eu
+2026-09-09T13:38:11.979362Z 01O echo "##############################################"
+2026-09-09T13:38:11.979366Z 01O echo "APP                - ${APP:?this required variable was not found, set in project .gitlab-ci.yml variables}"
+2026-09-09T13:38:11.979372Z 01O echo "ECR_REGISTRY       - ${ECR_REGISTRY:?this required variable was not found, set in project .gitlab-ci.yml variables}"
+2026-09-09T13:38:11.979407Z 01O if [[ -n "${OCI_CHART_URL:-}" && -n "${SOURCE_HELM_REPO:-}" ]]; then
+2026-09-09T13:38:11.979424Z 01O     echo "--- Error: set either OCI_CHART_URL or SOURCE_HELM_REPO, not both." && exit 2
+2026-09-09T13:38:11.979433Z 01O elif [[ -z "${OCI_CHART_URL:-}" && -z "${SOURCE_HELM_REPO:-}" ]]; then
+2026-09-09T13:38:11.979444Z 01O     echo "--- Error: must set either OCI_CHART_URL or SOURCE_HELM_REPO." && exit 2
+2026-09-09T13:38:11.979451Z 01O elif [[ -n "${OCI_CHART_URL:-}" ]]; then
+2026-09-09T13:38:11.979458Z 01O     echo "OCI_CHART_URL      - ${OCI_CHART_URL}"
+2026-09-09T13:38:11.979467Z 01O elif [[ -n "${SOURCE_HELM_REPO:-}" ]]; then
+2026-09-09T13:38:11.979471Z 01O     echo "SOURCE_HELM_REPO   - ${SOURCE_HELM_REPO}"
+2026-09-09T13:38:11.979478Z 01O fi
+2026-09-09T13:38:11.979494Z 01O echo "TINY_DANCER_TAG    - ${TINY_DANCER_TAG:?this required variable was not found, set in project .gitlab-ci.yml variables}"
+2026-09-09T13:38:11.979506Z 01O if [ -f "cdso_config.yaml" ] || [ -f "cdso_config.yml" ] || [ -n "${CDSO_CONFIG_PATH:-}" ]; then
+2026-09-09T13:38:11.979514Z 01O   echo "+++ cdso_config.yml exists"
+2026-09-09T13:38:11.979523Z 01O else
+2026-09-09T13:38:11.979527Z 01O   ls -alh
+2026-09-09T13:38:11.979534Z 01O   echo "Error: cdso_config.yml does not exist." && exit 1
+2026-09-09T13:38:11.979542Z 01O fi
+2026-09-09T13:38:11.979547Z 01O echo "##############################################"[0;m
+2026-09-09T13:38:11.979553Z 01O section_end:1788961091:section_script_step_0
+[0K
+2026-09-09T13:38:11.979563Z 01O --- checking for required variables
+2026-09-09T13:38:11.979573Z 01O ##############################################
+2026-09-09T13:38:11.979580Z 01O APP                - prometheus-yet-another-cloudwatch-exporter
+2026-09-09T13:38:11.979590Z 01O ECR_REGISTRY       - 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com
+2026-09-09T13:38:11.979596Z 01O OCI_CHART_URL      - oci://ghcr.io/prometheus-community/charts/prometheus-yet-another-cloudwatch-exporter
+2026-09-09T13:38:11.979603Z 01O TINY_DANCER_TAG    - dsop-artifacts
+2026-09-09T13:38:11.979612Z 01O +++ cdso_config.yml exists
+2026-09-09T13:38:11.979615Z 01O ##############################################
+2026-09-09T13:38:11.979620Z 01O 
+2026-09-09T13:38:11.979682Z 00O section_end:1788961091:step_script
+[0K
+2026-09-09T13:38:11.981146Z 00O+section_start:1788961091:cleanup_file_variables
+[0K
+2026-09-09T13:38:11.981155Z 00O+[0K[36;1mCleaning up project directory and file based variables[0;m[0;m
+2026-09-09T13:38:12.480121Z 01O HEAD is now at 46482c5 add vmscrape and yace dashboard
+2026-09-09T13:38:12.480132Z 01O 
+2026-09-09T13:38:12.480166Z 00O section_end:1788961092:cleanup_file_variables
+[0K
+2026-09-09T13:38:12.489726Z 00O [32;1mJob succeeded[0;m
