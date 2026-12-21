@@ -1,18 +1,5 @@
-DSOP
-Applications
-Gitlab
-Core Deployment
-Work items
-#1
-Application Stability & Upgrades
-Migrate to FIPS containers
-Open  Issue created 3 months ago by Tyler Greene
-Summary
-Apply FIPS containers to gitlab deployments in Core and Commercial systems
+sha256:03adc8df8559fb2afc8594e8303cf3523a9bed38735acd5dc6960bd8cc765004      tag for 1.15.5
 
-Definition of done
-containers migrated
-validated in dev/test
-rolled out to production
-Notes
-Migrate to FIPS completely? or maintain both versions of containers in future migrations?
+sha256:87883d650e45f829095d4493b3316030d0e52b580fa0f68bf5db74983c8bce06      tag for 1.15.1
+
+sha256:67e15dc6b9e9429135242a697cc9c097670bfb425fc267b3e8a7b5bc6427d80e      tag for 1.15.3
