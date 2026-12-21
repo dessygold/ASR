@@ -1,1 +1,18 @@
-The doc is confusing and doesn't clearly illustrate deployment from beginning to end, the troubleshooting steps for errors encountered on initial deployment while we were figuring out how YACE works should not be in here. AI is a good tool but its only as accurate as what you give it. the links don't point to the file its referencing in the doc and info on where the statefulset is deployed is wrong, Yace is deployed to PROD and the Commercial accounts. The diagram also isn't clear on how one thing flows to another, Yace doesn't PUT anything, it only PULLS existing cloudwatch Metrics.
+DSOP
+Applications
+Gitlab
+Core Deployment
+Work items
+#1
+Application Stability & Upgrades
+Migrate to FIPS containers
+Open  Issue created 3 months ago by Tyler Greene
+Summary
+Apply FIPS containers to gitlab deployments in Core and Commercial systems
+
+Definition of done
+containers migrated
+validated in dev/test
+rolled out to production
+Notes
+Migrate to FIPS completely? or maintain both versions of containers in future migrations?
