@@ -104,3 +104,25 @@ see LOGS below
 {"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.consistency","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.NodeClaim"}
 {"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.garbagecollection","source":"channel source: 0x2f7c3e09e700"}
 {"level":"INFO","time":"2026-12-21T21:41:15.843Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"nodeclaim.garbagecollection"}
+
+
+
+summary below
+ SUMMARY EVENTS LOGS
+KIND
+Pod
+NAME
+karpenter-6d9bc5bfc9-bkwhf   
+NAMESPACE
+kube-system   
+CREATED AT
+12/21/2026 16:40:55 (17 minutes ago)
+IMAGES
+186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/karpenter/controller:1.15.3@sha256:03adc8df8559fb2afc8594e8303cf3523a9bed38735acd5dc6960bd8cc765004
+STATE
+Running
+CONTAINER STATE
+controller
+Container is running. It is started and ready.
+HEALTH
+ Healthy
