@@ -2,3 +2,105 @@ image: 186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/karpenter/con
           imagePullPolicy: IfNotPresent
           livenessProbe:
             failureThreshold: 3
+
+
+See events from one of the pods running for prod
+
+Pulled
+Successfully pulled image "186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/karpenter/controller:1.15.3@sha256:03adc8df8559fb2afc8594e8303cf3523a9bed38735acd5dc6960bd8cc765004" in 1.448s (1.448s including waiting). Image size: 39249231 bytes.
+kubelet
+1
+14m ago
+Today at 4:40 PM
+14m ago
+Today at 4:40 PM
+Created
+Container created
+kubelet
+1
+14m ago
+Today at 4:40 PM
+14m ago
+Today at 4:40 PM
+Started
+Container started
+kubelet
+1
+14m ago
+Today at 4:40 PM
+14m ago
+Today at 4:40 PM
+Pulling
+Pulling image "186542266927.dkr.ecr.us-gov-west-1.amazonaws.com/containers/karpenter/controller:1.15.3@sha256:03adc8df8559fb2afc8594e8303cf3523a9bed38735acd5dc6960bd8cc765004"
+kubelet
+1
+14m ago
+Today at 4:40 PM
+14m ago
+Today at 4:40 PM
+FailedScheduling
+0/19 nodes are available: 15 node(s) had untolerated taint(s), 2 Insufficient cpu, 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/19 nodes are available: 17 Preemption is not helpful for scheduling, 2 node(s) didn't match pod anti-affinity rules.
+default-scheduler
+1
+14m ago
+Today at 4:40 PM
+14m ago
+Today at 4:40 PM
+FailedScheduling
+0/19 nodes are available: 15 node(s) had untolerated taint(s), 2 Insufficient cpu, 2 node(s) didn't match Pod's node affinity/selector. no new claims to deallocate, preemption: 0/19 nodes are available: 1 node(s) didn't match pod anti-affinity rules, 1 node(s) didn't match pod topology spread constraints, 17 Preemption is not helpful for scheduling.
+default-scheduler
+1
+14m ago
+Today at 4:40 PM
+14m ago
+Today at 4:40 PM,
+
+
+
+see LOGS below
+
+{"level":"INFO","time":"2026-12-21T21:40:59.453Z","logger":"controller.controller-runtime.metrics","message":"Starting metrics server","commit":"6914391"}
+{"level":"INFO","time":"2026-12-21T21:40:59.453Z","logger":"controller.controller-runtime.metrics","message":"Serving metrics server","commit":"6914391","bindAddress":":8080","secure":false}
+{"level":"INFO","time":"2026-12-21T21:40:59.453Z","logger":"controller","message":"starting server","commit":"6914391","name":"health probe","addr":"[::]:8081"}
+{"level":"INFO","time":"2026-12-21T21:40:59.553Z","logger":"controller","message":"Attempting to acquire leader lease...","commit":"6914391","lock":"kube-system/karpenter-leader-election"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Successfully acquired lease","commit":"6914391","lock":"kube-system/karpenter-leader-election"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"provisioner","source":"channel source: 0x2f7c3e09e2a0"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"disruption.queue","source":"channel source: 0x2f7c3e09e3f0"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"eviction-queue","source":"channel source: 0x2f7c3e09e380"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"provisioner"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting workers","commit":"6914391","controller":"provisioner","worker count":1}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"disruption.queue"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting workers","commit":"6914391","controller":"disruption.queue","worker count":100}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"eviction-queue"}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting workers","commit":"6914391","controller":"eviction-queue","worker count":100}
+{"level":"INFO","time":"2026-12-21T21:41:15.838Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"provisioner.trigger.pod","controllerGroup":"","controllerKind":"Pod","source":"kind source: *v1.Pod"}
+{"level":"INFO","time":"2026-12-21T21:41:15.839Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"disruption","source":"channel source: 0x2f7c3e09e4d0"}
+{"level":"INFO","time":"2026-12-21T21:41:15.839Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"disruption"}
+{"level":"INFO","time":"2026-12-21T21:41:15.839Z","logger":"controller","message":"Starting workers","commit":"6914391","controller":"disruption","worker count":1}
+{"level":"INFO","time":"2026-12-21T21:41:15.839Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.hash","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.NodePool"}
+{"level":"INFO","time":"2026-12-21T21:41:15.839Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"provisioner.trigger.node","controllerGroup":"","controllerKind":"Node","source":"kind source: *v1.Node"}
+{"level":"INFO","time":"2026-12-21T21:41:15.839Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.expiration","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.NodeClaim"}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.pod","controllerGroup":"","controllerKind":"Pod","source":"kind source: *v1.Pod"}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.node","controllerGroup":"","controllerKind":"Node","source":"kind source: *v1.Node"}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.daemonset","controllerGroup":"apps","controllerKind":"DaemonSet","source":"kind source: *v1.DaemonSet"}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.nodeclaim","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.NodeClaim"}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.nodepool","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.NodePool"}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.pricing","source":"channel source: 0x2f7c3e09e620"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"state.pricing"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting workers","commit":"6914391","controller":"state.pricing","worker count":1}
+{"level":"INFO","time":"2026-12-21T21:41:15.840Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"state.nodeclaimgc","source":"kind source: *v1.NodeClaim"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.readiness","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.EC2NodeClass"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"node.termination","controllerGroup":"","controllerKind":"Node","source":"kind source: *v1.Node"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.readiness","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.NodePool"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.counter","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.NodePool"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.registrationhealth","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.EC2NodeClass"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.podevents","controllerGroup":"","controllerKind":"Pod","source":"kind source: *v1.Pod"}
+{"level":"INFO","time":"2026-12-21T21:41:15.841Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.registrationhealth","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.NodePool"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodepool.validation","controllerGroup":"karpenter.sh","controllerKind":"NodePool","source":"kind source: *v1.NodePool"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.lifecycle","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.Node"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.lifecycle","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.NodeClaim"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.consistency","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.Node"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.disruption","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.EC2NodeClass"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.consistency","controllerGroup":"karpenter.sh","controllerKind":"NodeClaim","source":"kind source: *v1.NodeClaim"}
+{"level":"INFO","time":"2026-12-21T21:41:15.842Z","logger":"controller","message":"Starting EventSource","commit":"6914391","controller":"nodeclaim.garbagecollection","source":"channel source: 0x2f7c3e09e700"}
+{"level":"INFO","time":"2026-12-21T21:41:15.843Z","logger":"controller","message":"Starting Controller","commit":"6914391","controller":"nodeclaim.garbagecollection"}
