@@ -1,6 +1,105 @@
-kubectl --context core get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+RUNNERS BELOW
+
+[ RUNNERS-DEV ] ssm-user@mgmt13:~$ kubectl --context runners get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.s
+tatus.storedVersions
+NAME                                         STORED-VERSIONS
+clusterexternalsecrets.external-secrets.io   [v1]
+[ RUNNERS-DEV ] ssm-user@mgmt13:~$ kubectl --context runners get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
+NAMESPACE               NAME                                                             STORETYPE            STORE                  REFRESH INTERVAL   STATUS              READY   LAST SYNC
+monitoring              externalsecret.external-secrets.io/gitlab-alertmanager-webhook   ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+monitoring              externalsecret.external-secrets.io/vmauth-credentials            ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+precog                  externalsecret.external-secrets.io/precog-github-tokens          SecretStore          precog-secret-store    1h                 SecretSyncedError   False   34d
+precog                  externalsecret.external-secrets.io/read-csda-registry            SecretStore          precog-secret-store    1h                 SecretSyncedError   False   34d
+runners-cdso-large      externalsecret.external-secrets.io/read-cdso-registry            ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+runners-cdso-large      externalsecret.external-secrets.io/runner-token-cdso-large       ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+runners-cdso-standard   externalsecret.external-secrets.io/read-cdso-registry            ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+runners-cdso-standard   externalsecret.external-secrets.io/runner-token-cdso-standard    ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+runners-default         externalsecret.external-secrets.io/runner-token-default          ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+
+NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
+            clustersecretstore.external-secrets.io/cluster-secret-store   118d   Valid    ReadWrite      True
+
+NAMESPACE   NAME                                                  AGE    STATUS   CAPABILITIES   READY
+precog      secretstore.external-secrets.io/precog-secret-store   184d   Valid    ReadWrite      True
+[ RUNNERS-DEV ] ssm-user@mgmt13:~$ kubectl --context runners get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
+NS                      NAME                          TARGET                        CREATE   DELETE
+monitoring              gitlab-alertmanager-webhook   gitlab-alertmanager-webhook   Owner    Retain
+monitoring              vmauth-credentials            vmauth-credentials            Owner    Retain
+precog                  precog-github-tokens          precog-github-tokens          Owner    Retain
+precog                  read-csda-registry            read-csda-registry            Owner    Retain
+runners-cdso-large      read-cdso-registry            read-cdso-registry            Owner    Retain
+runners-cdso-large      runner-token-cdso-large       runner-token-cdso-large       Owner    Retain
+runners-cdso-standard   read-cdso-registry            read-cdso-registry            Owner    Retain
+runners-cdso-standard   runner-token-cdso-standard    runner-token-cdso-standard    Owner    Retain
+runners-default         runner-token-default          runner-token-default          Owner    Retain
+[ RUNNERS-DEV ] ssm-user@mgmt13:~$
 
 
-kubectl --context core get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
+CORE BELOW
 
-kubectl --context core get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
+[ CORE-DEV ] ssm-user@mgmt120:~$ kubectl --context core get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+clusterexternalsecrets.external-secrets.io   [v1]
+[ CORE-DEV ] ssm-user@mgmt120:~$ kubectl --context core get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
+NAMESPACE          NAME                                                               STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
+argocd             externalsecret.external-secrets.io/argocd-keycloak-secret          ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
+argocd             externalsecret.external-secrets.io/ecr-helm-repo-creds                                                         6h                 SecretSynced   True    3h37m
+dependency-track   externalsecret.external-secrets.io/deptrack-db-secret              ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    6h53m
+dependency-track   externalsecret.external-secrets.io/deptrack-kek                    ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    53m
+gitlab             externalsecret.external-secrets.io/config-database-password        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
+gitlab             externalsecret.external-secrets.io/config-gitaly-cluster-ca        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h30m
+gitlab             externalsecret.external-secrets.io/config-gitlab-shell-token       ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
+gitlab             externalsecret.external-secrets.io/config-omniauth                 ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    109m
+gitlab             externalsecret.external-secrets.io/config-valkey-auth-token        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
+gitlab             externalsecret.external-secrets.io/gitaly-token                    ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
+gitlab             externalsecret.external-secrets.io/gitlab-api-token                ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
+monitoring         externalsecret.external-secrets.io/vmauth-enterprise-credentials   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    59m
+monitoring         externalsecret.external-secrets.io/vmauth-gitaly-credentials       ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    29m
+monitoring         externalsecret.external-secrets.io/vmauth-runners-credentials      ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    59m
+
+NAMESPACE   NAME                                                               AGE    STATUS   LAST SYNC
+gitlab      pushsecret.external-secrets.io/config-gitlab-rails-secret-backup   135d   Synced   38m
+gitlab      pushsecret.external-secrets.io/gitlab-root-password                135d   Synced   29m
+
+NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
+            clustersecretstore.external-secrets.io/cluster-secret-store   121d   Valid    ReadWrite      True
+[ CORE-DEV ] ssm-user@mgmt120:~$ kubectl --context core get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
+NS                 NAME                            TARGET                          CREATE   DELETE
+argocd             argocd-keycloak-secret          argocd-keycloak-secret          Owner    Retain
+argocd             ecr-helm-repo-creds             ecr-helm-repo-creds             Owner    Retain
+dependency-track   deptrack-db-secret              deptrack-db-secret              Owner    Retain
+dependency-track   deptrack-kek                    deptrack-kek                    Owner    Retain
+gitlab             config-database-password        config-database-password        Owner    Retain
+gitlab             config-gitaly-cluster-ca        config-gitaly-cluster-ca        Owner    Retain
+gitlab             config-gitlab-shell-token       config-gitlab-shell-token       Owner    Retain
+gitlab             config-omniauth                 config-omniauth                 Owner    Retain
+gitlab             config-valkey-auth-token        config-valkey-auth-token        Owner    Retain
+gitlab             gitaly-token                    config-external-gitaly-token    Owner    Retain
+gitlab             gitlab-api-token                gitlab-api-token                Owner    Retain
+monitoring         vmauth-enterprise-credentials   vmauth-enterprise-credentials   Owner    Retain
+monitoring         vmauth-gitaly-credentials       vmauth-gitaly-credentials       Owner    Retain
+monitoring         vmauth-runners-credentials      vmauth-runners-credentials      Owner    Retain
+[ CORE-DEV ] ssm-user@mgmt120:~$
+
+
+ENTERPRISE BELOW
+
+[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ kubectl --context enterprise get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+clusterexternalsecrets.external-secrets.io   [v1]
+[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ kubectl --context enterprise get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
+NAMESPACE    NAME                                                             STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
+confluence   externalsecret.external-secrets.io/confluence-db                 ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    11h
+jira         externalsecret.external-secrets.io/jira-db                       ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    9h
+monitoring   externalsecret.external-secrets.io/gitlab-alertmanager-webhook   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    22m
+monitoring   externalsecret.external-secrets.io/vmauth-credentials            ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    8m37s
+
+NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
+            clustersecretstore.external-secrets.io/cluster-secret-store   308d   Valid    ReadWrite      True
+[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ kubectl --context enterprise get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
+NS           NAME                          TARGET                        CREATE   DELETE
+confluence   confluence-db                 confluence-db-creds           Owner    Retain
+jira         jira-db                       jira-db-creds                 Owner    Retain
+monitoring   gitlab-alertmanager-webhook   gitlab-alertmanager-webhook   Owner    Retain
+monitoring   vmauth-credentials            vmauth-credentials            Owner    Retain
+[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ 
