@@ -1,48 +1,894 @@
-apiVersion: v1
-kind: ServiceAccount
-metadata:
-  annotations:
-    argocd.argoproj.io/tracking-id: core-external-secrets:/ServiceAccount:external-secrets/external-secrets
-  creationTimestamp: '2026-08-28T16:04:24Z'
-  labels:
-    app.kubernetes.io/instance: external-secrets
-    app.kubernetes.io/managed-by: Helm
-    app.kubernetes.io/name: external-secrets
-    app.kubernetes.io/version: v2.15.0
-    argocd.argoproj.io/instance: core-external-secrets
-    helm.sh/chart: external-secrets-2.15.0
-  name: external-secrets
-  namespace: external-secrets
-  resourceVersion: '410815592'
-  uid: 971761ed-f3f1-4ef0-9017-b874b906c97d
-,      status:
+status:
   acceptedNames:
     categories:
       - external-secrets
-    kind: ClusterSecretStore
-    listKind: ClusterSecretStoreList
-    plural: clustersecretstores
+    kind: ExternalSecret
+    listKind: ExternalSecretList
+    plural: externalsecrets
     shortNames:
-      - css
-    singular: clustersecretstore
+      - es
+    singular: externalsecret
   conditions:
-    - lastTransitionTime: '2025-03-18T01:55:47Z'
+    - lastTransitionTime: '2025-03-18T01:55:46Z'
       message: no conflicts found
       reason: NoConflicts
       status: 'True'
       type: NamesAccepted
-    - lastTransitionTime: '2025-03-18T01:55:47Z'
+    - lastTransitionTime: '2025-03-18T01:55:46Z'
       message: the initial names have been accepted
       reason: InitialNamesAccepted
       status: 'True'
       type: Established
   storedVersions:
     - v1beta1
-    - v1,
+    - v1
 
 
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterExternalSecret
+    listKind: ClusterExternalSecretList
+    plural: clusterexternalsecrets
+    shortNames:
+      - ces
+    singular: clusterexternalsecret
+  conditions:
+    - lastTransitionTime: '2025-03-18T01:55:46Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2025-03-18T01:55:46Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1beta1
+    - v1
 
-            status: {}
+
+    Below is under the ENTERPRISE  enterprise-external-secrets
+
+      namespace:
+                              description: >-
+                                Name of the vault namespace to authenticate to.
+                                This can be different than the namespace your
+                                secret is in.
+
+                                Namespaces is a set of features within Vault
+                                Enterprise that allows
+
+                                Vault environments to support Secure
+                                Multi-tenancy. e.g: "ns1".
+
+                                More about namespaces can be found here
+                                https://www.vaultproject.io/docs/enterprise/namespaces
+
+                                This will default to Vault.Namespace field if
+                                set, or empty otherwise
+                              type: string
+                            tokenSecretRef:
+                              description: >-
+                                TokenSecretRef authenticates with Vault by
+                                presenting a token.
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                            userPass:
+                              description: >-
+                                UserPass authenticates with Vault by passing
+                                username/password pair
+                              properties:
+                                path:
+                                  default: userpass
+                                  description: >-
+                                    Path where the UserPassword authentication
+                                    backend is mounted
+
+                                    in Vault, e.g: "userpass"
+                                  type: string
+                                secretRef:
+                                  description: >-
+                                    SecretRef to a key in a Secret resource
+                                    containing password for the
+
+                                    user used to authenticate with Vault using
+                                    the UserPass authentication
+
+                                    method
+                                  properties:
+                                    key:
+                                      description: >-
+                                        A key in the referenced Secret.
+
+                                        Some instances of this field may be
+                                        defaulted, in others it may be required.
+                                      maxLength: 253
+                                      minLength: 1
+                                      pattern: ^[-._a-zA-Z0-9]+$
+                                      type: string
+                                    name:
+                                      description: >-
+                                        The name of the Secret resource being
+                                        referred to.
+                                      maxLength: 253
+                                      minLength: 1
+                                      pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                      type: string
+                                    namespace:
+                                      description: >-
+                                        The namespace of the Secret resource
+                                        being referred to.
+
+                                        Ignored if referent is not
+                                        cluster-scoped, otherwise defaults to
+                                        the namespace of the referent.
+                                      maxLength: 63
+                                      minLength: 1
+                                      pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                      type: string
+                                  type: object
+                                username:
+                                  description: >-
+                                    Username is a username used to authenticate
+                                    using the UserPass Vault
+
+                                    authentication method
+                                  type: string
+                              required:
+                                - path
+                                - username
+                              type: object
+                          type: object
+                        caBundle:
+                          description: >-
+                            PEM encoded CA bundle used to validate Vault server
+                            certificate. Only used
+
+                            if the Server URL is using HTTPS protocol. This
+                            parameter is ignored for
+
+                            plain HTTP protocol connection. If not set the
+                            system root certificates
+
+                            are used to validate the TLS connection.
+                          format: byte
+                          type: string
+                        caProvider:
+                          description: >-
+                            The provider for the CA bundle to use to validate
+                            Vault server certificate.
+                          properties:
+                            key:
+                              description: >-
+                                The key where the CA certificate can be found in
+                                the Secret or ConfigMap.
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[-._a-zA-Z0-9]+$
+                              type: string
+                            name:
+                              description: >-
+                                The name of the object located at the provider
+                                type.
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                              type: string
+                            namespace:
+                              description: >-
+                                The namespace the Provider type is in.
+
+                                Can only be defined when used in a
+                                ClusterSecretStore.
+                              maxLength: 63
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                              type: string
+                            type:
+                              description: >-
+                                The type of provider to use such as "Secret", or
+                                "ConfigMap".
+                              enum:
+                                - Secret
+                                - ConfigMap
+                              type: string
+                          required:
+                            - name
+                            - type
+                          type: object
+                        forwardInconsistent:
+                          description: >-
+                            ForwardInconsistent tells Vault to forward
+                            read-after-write requests to the Vault
+
+                            leader instead of simply retrying within a loop.
+                            This can increase performance if
+
+                            the option is enabled serverside.
+
+                            https://www.vaultproject.io/docs/configuration/replication#allow_forwarding_via_header
+                          type: boolean
+                        headers:
+                          additionalProperties:
+                            type: string
+                          description: Headers to be added in Vault request
+                          type: object
+                        namespace:
+                          description: >-
+                            Name of the vault namespace. Namespaces is a set of
+                            features within Vault Enterprise that allows
+
+                            Vault environments to support Secure Multi-tenancy.
+                            e.g: "ns1".
+
+                            More about namespaces can be found here
+                            https://www.vaultproject.io/docs/enterprise/namespaces
+                          type: string
+                        path:
+                          description: >-
+                            Path is the mount path of the Vault KV backend
+                            endpoint, e.g:
+
+                            "secret". The v2 KV secret engine version specific
+                            "/data" path suffix
+
+                            for fetching secrets from Vault is optional and will
+                            be appended
+
+                            if not present in specified path.
+                          type: string
+                        readYourWrites:
+                          description: >-
+                            ReadYourWrites ensures isolated read-after-write
+                            semantics by
+
+                            providing discovered cluster replication states in
+                            each request.
+
+                            More information about eventual consistency in Vault
+                            can be found here
+
+                            https://www.vaultproject.io/docs/enterprise/consistency
+                          type: boolean
+                        server:
+                          description: >-
+                            Server is the connection address for the Vault
+                            server, e.g: "https://vault.example.com:8200".
+                          type: string
+                        tls:
+                          description: >-
+                            The configuration used for client side related TLS
+                            communication, when the Vault server
+
+                            requires mutual authentication. Only used if the
+                            Server URL is using HTTPS protocol.
+
+                            This parameter is ignored for plain HTTP protocol
+                            connection.
+
+                            It's worth noting this configuration is different
+                            from the "TLS certificates auth method",
+
+                            which is available under the `auth.cert` section.
+                          properties:
+                            certSecretRef:
+                              description: >-
+                                CertSecretRef is a certificate added to the
+                                transport layer
+
+                                when communicating with the Vault server.
+
+                                If no key for the Secret is specified,
+                                external-secret will default to 'tls.crt'.
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                            keySecretRef:
+                              description: >-
+                                KeySecretRef to a key in a Secret resource
+                                containing client private key
+
+                                added to the transport layer when communicating
+                                with the Vault server.
+
+                                If no key for the Secret is specified,
+                                external-secret will default to 'tls.key'.
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                          type: object
+                        version:
+                          default: v2
+                          description: >-
+                            Version is the Vault KV secret engine version. This
+                            can be either "v1" or
+
+                            "v2". Version defaults to "v2".
+                          enum:
+                            - v1
+                            - v2
+                          type: string
+                      required:
+                        - server
+                      type: object
+                    webhook:
+                      description: >-
+                        Webhook configures this store to sync secrets using a
+                        generic templated webhook
+                      properties:
+                        auth:
+                          description: >-
+                            Auth specifies a authorization protocol. Only one
+                            protocol may be set.
+                          maxProperties: 1
+                          minProperties: 1
+                          properties:
+                            ntlm:
+                              description: >-
+                                NTLMProtocol configures the store to use NTLM
+                                for auth
+                              properties:
+                                passwordSecret:
+                                  description: >-
+                                    SecretKeySelector is a reference to a
+                                    specific 'key' within a Secret resource.
+
+                                    In some instances, `key` is a required
+                                    field.
+                                  properties:
+                                    key:
+                                      description: >-
+                                        A key in the referenced Secret.
+
+                                        Some instances of this field may be
+                                        defaulted, in others it may be required.
+                                      maxLength: 253
+                                      minLength: 1
+                                      pattern: ^[-._a-zA-Z0-9]+$
+                                      type: string
+                                    name:
+                                      description: >-
+                                        The name of the Secret resource being
+                                        referred to.
+                                      maxLength: 253
+                                      minLength: 1
+                                      pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                      type: string
+                                    namespace:
+                                      description: >-
+                                        The namespace of the Secret resource
+                                        being referred to.
+
+                                        Ignored if referent is not
+                                        cluster-scoped, otherwise defaults to
+                                        the namespace of the referent.
+                                      maxLength: 63
+                                      minLength: 1
+                                      pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                      type: string
+                                  type: object
+                                usernameSecret:
+                                  description: >-
+                                    SecretKeySelector is a reference to a
+                                    specific 'key' within a Secret resource.
+
+                                    In some instances, `key` is a required
+                                    field.
+                                  properties:
+                                    key:
+                                      description: >-
+                                        A key in the referenced Secret.
+
+                                        Some instances of this field may be
+                                        defaulted, in others it may be required.
+                                      maxLength: 253
+                                      minLength: 1
+                                      pattern: ^[-._a-zA-Z0-9]+$
+                                      type: string
+                                    name:
+                                      description: >-
+                                        The name of the Secret resource being
+                                        referred to.
+                                      maxLength: 253
+                                      minLength: 1
+                                      pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                      type: string
+                                    namespace:
+                                      description: >-
+                                        The namespace of the Secret resource
+                                        being referred to.
+
+                                        Ignored if referent is not
+                                        cluster-scoped, otherwise defaults to
+                                        the namespace of the referent.
+                                      maxLength: 63
+                                      minLength: 1
+                                      pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                      type: string
+                                  type: object
+                              required:
+                                - passwordSecret
+                                - usernameSecret
+                              type: object
+                          type: object
+                        body:
+                          description: Body
+                          type: string
+                        caBundle:
+                          description: >-
+                            PEM encoded CA bundle used to validate webhook
+                            server certificate. Only used
+
+                            if the Server URL is using HTTPS protocol. This
+                            parameter is ignored for
+
+                            plain HTTP protocol connection. If not set the
+                            system root certificates
+
+                            are used to validate the TLS connection.
+                          format: byte
+                          type: string
+                        caProvider:
+                          description: >-
+                            The provider for the CA bundle to use to validate
+                            webhook server certificate.
+                          properties:
+                            key:
+                              description: >-
+                                The key where the CA certificate can be found in
+                                the Secret or ConfigMap.
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[-._a-zA-Z0-9]+$
+                              type: string
+                            name:
+                              description: >-
+                                The name of the object located at the provider
+                                type.
+                              maxLength: 253
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                              type: string
+                            namespace:
+                              description: The namespace the Provider type is in.
+                              maxLength: 63
+                              minLength: 1
+                              pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                              type: string
+                            type:
+                              description: >-
+                                The type of provider to use such as "Secret", or
+                                "ConfigMap".
+                              enum:
+                                - Secret
+                                - ConfigMap
+                              type: string
+                          required:
+                            - name
+                            - type
+                          type: object
+                        headers:
+                          additionalProperties:
+                            type: string
+                          description: Headers
+                          type: object
+                        method:
+                          description: Webhook Method
+                          type: string
+                        result:
+                          description: Result formatting
+                          properties:
+                            jsonPath:
+                              description: Json path of return value
+                              type: string
+                          type: object
+                        secrets:
+                          description: >-
+                            Secrets to fill in templates
+
+                            These secrets will be passed to the templating
+                            function as key value pairs under the given name
+                          items:
+                            description: >-
+                              WebhookSecret defines a secret to be used in
+                              webhook templates.
+                            properties:
+                              name:
+                                description: Name of this secret in templates
+                                type: string
+                              secretRef:
+                                description: Secret ref to fill in credentials
+                                properties:
+                                  key:
+                                    description: >-
+                                      A key in the referenced Secret.
+
+                                      Some instances of this field may be
+                                      defaulted, in others it may be required.
+                                    maxLength: 253
+                                    minLength: 1
+                                    pattern: ^[-._a-zA-Z0-9]+$
+                                    type: string
+                                  name:
+                                    description: >-
+                                      The name of the Secret resource being
+                                      referred to.
+                                    maxLength: 253
+                                    minLength: 1
+                                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                    type: string
+                                  namespace:
+                                    description: >-
+                                      The namespace of the Secret resource being
+                                      referred to.
+
+                                      Ignored if referent is not cluster-scoped,
+                                      otherwise defaults to the namespace of the
+                                      referent.
+                                    maxLength: 63
+                                    minLength: 1
+                                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                    type: string
+                                type: object
+                            required:
+                              - name
+                              - secretRef
+                            type: object
+                          type: array
+                        timeout:
+                          description: Timeout
+                          type: string
+                        url:
+                          description: Webhook url to call
+                          type: string
+                      required:
+                        - result
+                        - url
+                      type: object
+                    yandexcertificatemanager:
+                      description: >-
+                        YandexCertificateManager configures this store to sync
+                        secrets using Yandex Certificate Manager provider
+                      properties:
+                        apiEndpoint:
+                          description: >-
+                            Yandex.Cloud API endpoint (e.g.
+                            'api.cloud.yandex.net:443')
+                          type: string
+                        auth:
+                          description: >-
+                            Auth defines the information necessary to
+                            authenticate against Yandex Certificate Manager
+                          properties:
+                            authorizedKeySecretRef:
+                              description: The authorized key used for authentication
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                          type: object
+                        caProvider:
+                          description: >-
+                            The provider for the CA bundle to use to validate
+                            Yandex.Cloud server certificate.
+                          properties:
+                            certSecretRef:
+                              description: >-
+                                SecretKeySelector is a reference to a specific
+                                'key' within a Secret resource.
+
+                                In some instances, `key` is a required field.
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                          type: object
+                      required:
+                        - auth
+                      type: object
+                    yandexlockbox:
+                      description: >-
+                        YandexLockbox configures this store to sync secrets
+                        using Yandex Lockbox provider
+                      properties:
+                        apiEndpoint:
+                          description: >-
+                            Yandex.Cloud API endpoint (e.g.
+                            'api.cloud.yandex.net:443')
+                          type: string
+                        auth:
+                          description: >-
+                            Auth defines the information necessary to
+                            authenticate against Yandex Lockbox
+                          properties:
+                            authorizedKeySecretRef:
+                              description: The authorized key used for authentication
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                          type: object
+                        caProvider:
+                          description: >-
+                            The provider for the CA bundle to use to validate
+                            Yandex.Cloud server certificate.
+                          properties:
+                            certSecretRef:
+                              description: >-
+                                SecretKeySelector is a reference to a specific
+                                'key' within a Secret resource.
+
+                                In some instances, `key` is a required field.
+                              properties:
+                                key:
+                                  description: >-
+                                    A key in the referenced Secret.
+
+                                    Some instances of this field may be
+                                    defaulted, in others it may be required.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[-._a-zA-Z0-9]+$
+                                  type: string
+                                name:
+                                  description: >-
+                                    The name of the Secret resource being
+                                    referred to.
+                                  maxLength: 253
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$
+                                  type: string
+                                namespace:
+                                  description: >-
+                                    The namespace of the Secret resource being
+                                    referred to.
+
+                                    Ignored if referent is not cluster-scoped,
+                                    otherwise defaults to the namespace of the
+                                    referent.
+                                  maxLength: 63
+                                  minLength: 1
+                                  pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                                  type: string
+                              type: object
+                          type: object
+                      required:
+                        - auth
+                      type: object
+                  type: object
+                refreshInterval:
+                  description: >-
+                    Used to configure store refresh interval in seconds. Empty
+                    or 0 will default to the controller config.
+                  type: integer
+                retrySettings:
+                  description: Used to configure HTTP retries on failures.
+                  properties:
+                    maxRetries:
+                      description: MaxRetries is the maximum number of retry attempts.
+                      format: int32
+                      type: integer
+                    retryInterval:
+                      description: RetryInterval is the interval between retry attempts.
+                      type: string
+                  type: object
+              required:
+                - provider
+              type: object
+            status:
+              description: SecretStoreStatus defines the observed state of the SecretStore.
+              properties:
+                capabilities:
+                  description: >-
+                    SecretStoreCapabilities defines the possible operations a
+                    SecretStore can do.
+                  type: string
+                conditions:
+                  items:
+                    description: >-
+                      SecretStoreStatusCondition defines the observed condition
+                      of the SecretStore.
+                    properties:
+                      lastTransitionTime:
+                        format: date-time
+                        type: string
+                      message:
+                        type: string
+                      reason:
+                        type: string
+                      status:
+                        type: string
+                      type:
+                        description: >-
+                          SecretStoreConditionType represents the condition type
+                          of the SecretStore.
+                        type: string
+                    required:
+                      - status
+                      - type
+                    type: object
+                  type: array
+              type: object
+          type: object
+      served: false
+      storage: false
+      subresources:
+        status: {}
 status:
   acceptedNames:
     categories:
@@ -54,16 +900,513 @@ status:
       - ss
     singular: secretstore
   conditions:
-    - lastTransitionTime: '2025-03-18T01:55:47Z'
+    - lastTransitionTime: '2026-02-28T00:52:54Z'
       message: no conflicts found
       reason: NoConflicts
       status: 'True'
       type: NamesAccepted
-    - lastTransitionTime: '2025-03-18T01:55:47Z'
+    - lastTransitionTime: '2026-02-28T00:52:55Z'
       message: the initial names have been accepted
       reason: InitialNamesAccepted
       status: 'True'
       type: Established
   storedVersions:
-    - v1beta1
     - v1
+
+
+
+
+            status:
+              description: >-
+                ExternalSecretStatus defines the observed state of
+                ExternalSecret.
+              properties:
+                binding:
+                  description: >-
+                    Binding represents a servicebinding.io Provisioned Service
+                    reference to the secret
+                  properties:
+                    name:
+                      default: ''
+                      description: >-
+                        Name of the referent.
+
+                        This field is effectively required, but due to backwards
+                        compatibility is
+
+                        allowed to be empty. Instances of this type with an
+                        empty value here are
+
+                        almost certainly wrong.
+
+                        More info:
+                        https://kubernetes.io/docs/concepts/overview/working-with-objects/names/#names
+                      type: string
+                  type: object
+                  x-kubernetes-map-type: atomic
+                conditions:
+                  items:
+                    description: >-
+                      ExternalSecretStatusCondition contains condition
+                      information for an ExternalSecret.
+                    properties:
+                      lastTransitionTime:
+                        format: date-time
+                        type: string
+                      message:
+                        type: string
+                      reason:
+                        type: string
+                      status:
+                        type: string
+                      type:
+                        description: >-
+                          ExternalSecretConditionType defines the condition type
+                          for an ExternalSecret.
+                        type: string
+                    required:
+                      - status
+                      - type
+                    type: object
+                  type: array
+                refreshTime:
+                  description: >-
+                    refreshTime is the time and date the external secret was
+                    fetched and
+
+                    the target secret updated
+                  format: date-time
+                  nullable: true
+                  type: string
+                syncedResourceVersion:
+                  description: SyncedResourceVersion keeps track of the last synced version
+                  type: string
+              type: object
+          type: object
+      served: false
+      storage: false
+      subresources:
+        status: {}
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ExternalSecret
+    listKind: ExternalSecretList
+    plural: externalsecrets
+    shortNames:
+      - es
+    singular: externalsecret
+  conditions:
+    - lastTransitionTime: '2026-02-28T00:52:53Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2026-02-28T00:52:53Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+
+
+
+    status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: SecretStore
+    listKind: SecretStoreList
+    plural: secretstores
+    shortNames:
+      - ss
+    singular: secretstore
+  conditions:
+    - lastTransitionTime: '2026-02-28T00:52:54Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2026-02-28T00:52:55Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+
+
+
+
+    status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterSecretStore
+    listKind: ClusterSecretStoreList
+    plural: clustersecretstores
+    shortNames:
+      - css
+    singular: clustersecretstore
+  conditions:
+    - lastTransitionTime: '2026-02-28T00:52:54Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2026-02-28T00:52:56Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+BELOW IS FOR THE COMMERCIAL
+
+        namespaceSelectors:
+                  description: >-
+                    A list of labels to select by to find the Namespaces to
+                    create the ExternalSecrets in. The selectors are ORed.
+                  items:
+                    description: >-
+                      A label selector is a label query over a set of resources.
+                      The result of matchLabels and
+
+                      matchExpressions are ANDed. An empty label selector
+                      matches all objects. A null
+
+                      label selector matches no objects.
+                    properties:
+                      matchExpressions:
+                        description: >-
+                          matchExpressions is a list of label selector
+                          requirements. The requirements are ANDed.
+                        items:
+                          description: >-
+                            A label selector requirement is a selector that
+                            contains values, a key, and an operator that
+
+                            relates the key and values.
+                          properties:
+                            key:
+                              description: >-
+                                key is the label key that the selector applies
+                                to.
+                              type: string
+                            operator:
+                              description: >-
+                                operator represents a key's relationship to a
+                                set of values.
+
+                                Valid operators are In, NotIn, Exists and
+                                DoesNotExist.
+                              type: string
+                            values:
+                              description: >-
+                                values is an array of string values. If the
+                                operator is In or NotIn,
+
+                                the values array must be non-empty. If the
+                                operator is Exists or DoesNotExist,
+
+                                the values array must be empty. This array is
+                                replaced during a strategic
+
+                                merge patch.
+                              items:
+                                type: string
+                              type: array
+                              x-kubernetes-list-type: atomic
+                          required:
+                            - key
+                            - operator
+                          type: object
+                        type: array
+                        x-kubernetes-list-type: atomic
+                      matchLabels:
+                        additionalProperties:
+                          type: string
+                        description: >-
+                          matchLabels is a map of {key,value} pairs. A single
+                          {key,value} in the matchLabels
+
+                          map is equivalent to an element of matchExpressions,
+                          whose key field is "key", the
+
+                          operator is "In", and the values array contains only
+                          "value". The requirements are ANDed.
+                        type: object
+                    type: object
+                    x-kubernetes-map-type: atomic
+                  type: array
+                namespaces:
+                  description: >-
+                    Choose namespaces by name. This field is ORed with anything
+                    that NamespaceSelectors ends up choosing.
+
+
+                    Deprecated: Use NamespaceSelectors instead.
+                  items:
+                    maxLength: 63
+                    minLength: 1
+                    pattern: ^[a-z0-9]([-a-z0-9]*[a-z0-9])?$
+                    type: string
+                  type: array
+                refreshTime:
+                  description: >-
+                    The time in which the controller should reconcile its
+                    objects and recheck namespaces for labels.
+                  type: string
+              required:
+                - externalSecretSpec
+              type: object
+            status:
+              description: >-
+                ClusterExternalSecretStatus defines the observed state of
+                ClusterExternalSecret.
+              properties:
+                conditions:
+                  items:
+                    description: >-
+                      ClusterExternalSecretStatusCondition indicates the status
+                      of the ClusterExternalSecret.
+                    properties:
+                      message:
+                        type: string
+                      status:
+                        type: string
+                      type:
+                        description: >-
+                          ClusterExternalSecretConditionType indicates the
+                          condition of the ClusterExternalSecret.
+                        type: string
+                    required:
+                      - status
+                      - type
+                    type: object
+                  type: array
+                externalSecretName:
+                  description: >-
+                    ExternalSecretName is the name of the ExternalSecrets
+                    created by the ClusterExternalSecret
+                  type: string
+                failedNamespaces:
+                  description: >-
+                    Failed namespaces are the namespaces that failed to apply an
+                    ExternalSecret
+                  items:
+                    description: >-
+                      ClusterExternalSecretNamespaceFailure represents a failed
+                      namespace deployment and it's reason.
+                    properties:
+                      namespace:
+                        description: >-
+                          Namespace is the namespace that failed when trying to
+                          apply an ExternalSecret
+                        type: string
+                      reason:
+                        description: >-
+                          Reason is why the ExternalSecret failed to apply to
+                          the namespace
+                        type: string
+                    required:
+                      - namespace
+                    type: object
+                  type: array
+                provisionedNamespaces:
+                  description: >-
+                    ProvisionedNamespaces are the namespaces where the
+                    ClusterExternalSecret has secrets
+                  items:
+                    type: string
+                  type: array
+              type: object
+          type: object
+      served: false
+      storage: false
+      subresources:
+        status: {}
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterExternalSecret
+    listKind: ClusterExternalSecretList
+    plural: clusterexternalsecrets
+    shortNames:
+      - ces
+    singular: clusterexternalsecret
+  conditions:
+    - lastTransitionTime: '2026-08-04T23:10:30Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2026-08-04T23:10:30Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterExternalSecret
+    listKind: ClusterExternalSecretList
+    plural: clusterexternalsecrets
+    shortNames:
+      - ces
+    singular: clusterexternalsecret
+  conditions:
+    - lastTransitionTime: '2026-08-04T23:10:30Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2026-08-04T23:10:30Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+
+        description: >-
+                    SecretStoreCapabilities defines the possible operations a
+                    SecretStore can do.
+                  type: string
+                conditions:
+                  items:
+                    description: >-
+                      SecretStoreStatusCondition defines the observed condition
+                      of the SecretStore.
+                    properties:
+                      lastTransitionTime:
+                        format: date-time
+                        type: string
+                      message:
+                        type: string
+                      reason:
+                        type: string
+                      status:
+                        type: string
+                      type:
+                        description: >-
+                          SecretStoreConditionType represents the condition type
+                          of the SecretStore.
+                        type: string
+                    required:
+                      - status
+                      - type
+                    type: object
+                  type: array
+              type: object
+          type: object
+      served: false
+      storage: false
+      subresources:
+        status: {}
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterSecretStore
+    listKind: ClusterSecretStoreList
+    plural: clustersecretstores
+    shortNames:
+      - css
+    singular: clustersecretstore
+  conditions:
+    - lastTransitionTime: '2026-08-04T23:10:31Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2026-08-04T23:10:31Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+
+
+BELOW IS THE RUNNERS
+
+        status: {}
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterExternalSecret
+    listKind: ClusterExternalSecretList
+    plural: clusterexternalsecrets
+    shortNames:
+      - ces
+    singular: clusterexternalsecret
+  conditions:
+    - lastTransitionTime: '2025-06-23T22:23:39Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2025-06-23T22:23:39Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+
+
+                          type:
+                        description: >-
+                          SecretStoreConditionType represents the condition type
+                          of the SecretStore.
+                        type: string
+                    required:
+                      - status
+                      - type
+                    type: object
+                  type: array
+              type: object
+          type: object
+      served: false
+      storage: false
+      subresources:
+        status: {}
+status:
+  acceptedNames:
+    categories:
+      - external-secrets
+    kind: ClusterSecretStore
+    listKind: ClusterSecretStoreList
+    plural: clustersecretstores
+    shortNames:
+      - css
+    singular: clustersecretstore
+  conditions:
+    - lastTransitionTime: '2025-06-23T22:23:39Z'
+      message: no conflicts found
+      reason: NoConflicts
+      status: 'True'
+      type: NamesAccepted
+    - lastTransitionTime: '2025-06-23T22:23:40Z'
+      message: the initial names have been accepted
+      reason: InitialNamesAccepted
+      status: 'True'
+      type: Established
+  storedVersions:
+    - v1
+    
