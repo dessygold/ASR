@@ -103,3 +103,149 @@ jira         jira-db                       jira-db-creds                 Owner  
 monitoring   gitlab-alertmanager-webhook   gitlab-alertmanager-webhook   Owner    Retain
 monitoring   vmauth-credentials            vmauth-credentials            Owner    Retain
 [ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ 
+
+
+TEST ENTERPRISE BELOW
+
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl get crd clusterexternalsecrets.external-secrets.io \
+  -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+clusterexternalsecrets.external-secrets.io   [v1]
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl config rename-context \
+  arn:aws-us-gov:eks:us-gov-west-1:186572325402:cluster/enterprise-test-cluster \
+  enterprise
+Context "arn:aws-us-gov:eks:us-gov-west-1:186572325402:cluster/enterprise-test-cluster" renamed to "enterprise".
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+clusterexternalsecrets.external-secrets.io   [v1]
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
+NAMESPACE           NAME                                                               STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
+confluence          externalsecret.external-secrets.io/confluence-db                   ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    6h40m
+jira-service-desk   externalsecret.external-secrets.io/jira-sd-db                      ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    86m
+jira                externalsecret.external-secrets.io/jira-db                         ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    11h
+keycloak            externalsecret.external-secrets.io/keycloak-admin-creds            ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h41m
+keycloak            externalsecret.external-secrets.io/keycloak-db                     ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h41m
+monitoring          externalsecret.external-secrets.io/gitlab-alertmanager-webhook     ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    25m
+monitoring          externalsecret.external-secrets.io/vmauth-credentials              ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    20m
+nexus               externalsecret.external-secrets.io/nexus-db                        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h51m
+nexus               externalsecret.external-secrets.io/nexus-license                   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    21m
+nexus               externalsecret.external-secrets.io/nexus-monitoring-creds          ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    151m
+nexusiq             externalsecret.external-secrets.io/nexus-iq-license                ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    16m
+nexusiq             externalsecret.external-secrets.io/nexusiq-db                      ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    8h
+sonarqube           externalsecret.external-secrets.io/sonarqube-db                    ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    4h16m
+sonarqube           externalsecret.external-secrets.io/sonarqube-jwt                   ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    4h16m
+sonarqube           externalsecret.external-secrets.io/sonarqube-monitoring-passcode   ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    4h16m
+
+NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
+            clustersecretstore.external-secrets.io/cluster-secret-store   306d   Valid    ReadWrite      True
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
+NS                  NAME                            TARGET                          CREATE   DELETE
+confluence          confluence-db                   confluence-db-creds             Owner    Retain
+jira-service-desk   jira-sd-db                      jira-sd-db-creds                Owner    Retain
+jira                jira-db                         jira-db-creds                   Owner    Retain
+keycloak            keycloak-admin-creds            keycloak-admin-creds            Owner    Retain
+keycloak            keycloak-db                     keycloak-db-creds               Owner    Retain
+monitoring          gitlab-alertmanager-webhook     gitlab-alertmanager-webhook     Owner    Retain
+monitoring          vmauth-credentials              vmauth-credentials              Owner    Retain
+nexus               nexus-db                        nexus-db-creds                  Owner    Retain
+nexus               nexus-license                   nexus-license                   Owner    Retain
+nexus               nexus-monitoring-creds          nexus-monitoring-creds          Owner    Retain
+nexusiq             nexus-iq-license                nexusiq-license                 Owner    Retain
+nexusiq             nexusiq-db                      nexusiq-db-creds                Owner    Retain
+sonarqube           sonarqube-db                    sonarqube-db-creds              Owner    Retain
+sonarqube           sonarqube-jwt                   sonarqube-jwt-secret            Owner    Retain
+sonarqube           sonarqube-monitoring-passcode   sonarqube-monitoring-passcode   Owner    Retain
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get crd \
+  externalsecrets.external-secrets.io \
+  secretstores.external-secrets.io \
+  clustersecretstores.external-secrets.io \
+  pushsecrets.external-secrets.io \
+  clusterpushsecrets.external-secrets.io \
+  clusterexternalsecrets.external-secrets.io \
+  -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+externalsecrets.external-secrets.io          [v1]
+secretstores.external-secrets.io             [v1]
+clustersecretstores.external-secrets.io      [v1]
+pushsecrets.external-secrets.io              [v1alpha1]
+clusterpushsecrets.external-secrets.io       [v1alpha1]
+clusterexternalsecrets.external-secrets.io   [v1]
+[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$
+
+
+CORE-TEST BELOW
+
+[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+clusterexternalsecrets.external-secrets.io   [v1]
+[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
+NAMESPACE          NAME                                                               STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
+argocd             externalsecret.external-secrets.io/argocd-keycloak-secret          ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    32m
+argocd             externalsecret.external-secrets.io/argocd-repo-ecr-helm                                                        6h                 SecretSynced   True    93m
+argocd             externalsecret.external-secrets.io/ecr-helm-repo-creds                                                         6h                 SecretSynced   True    93m
+argocd             externalsecret.external-secrets.io/ecr-oci-argocd-override                                                     10h                SecretSynced   True    93m
+dependency-track   externalsecret.external-secrets.io/deptrack-db-secret              ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    141m
+dependency-track   externalsecret.external-secrets.io/deptrack-kek                    ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    21m
+gitlab             externalsecret.external-secrets.io/config-database-password        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
+gitlab             externalsecret.external-secrets.io/config-gitaly-cluster-ca        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
+gitlab             externalsecret.external-secrets.io/config-gitlab-shell-token       ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
+gitlab             externalsecret.external-secrets.io/config-login-gov                ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    21m
+gitlab             externalsecret.external-secrets.io/config-omniauth                 ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h10m
+gitlab             externalsecret.external-secrets.io/config-valkey-auth-token        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
+gitlab             externalsecret.external-secrets.io/gitaly-token                    ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
+gitlab             externalsecret.external-secrets.io/gitlab-api-token                ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
+gitlab             externalsecret.external-secrets.io/login-gov-signing-key           ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    39m
+gitleaks-scanner   externalsecret.external-secrets.io/gitleaks-scanner                ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    18m
+monitoring         externalsecret.external-secrets.io/gitlab-alertmanager-webhook     ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
+monitoring         externalsecret.external-secrets.io/vmauth-commercial-credentials   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
+monitoring         externalsecret.external-secrets.io/vmauth-enterprise-credentials   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
+monitoring         externalsecret.external-secrets.io/vmauth-gitaly-credentials       ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
+monitoring         externalsecret.external-secrets.io/vmauth-runners-credentials      ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
+precog             externalsecret.external-secrets.io/precog-portal-oidc              ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    119m
+
+NAMESPACE   NAME                                                               AGE    STATUS   LAST SYNC
+gitlab      pushsecret.external-secrets.io/config-gitlab-rails-secret-backup   163d   Synced   16m
+gitlab      pushsecret.external-secrets.io/gitlab-root-password                372d   Synced   29m
+
+NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
+            clustersecretstore.external-secrets.io/cluster-secret-store   372d   Valid    ReadWrite      True
+[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
+NS                 NAME                            TARGET                          CREATE   DELETE
+argocd             argocd-keycloak-secret          argocd-keycloak-secret          Owner    Retain
+argocd             argocd-repo-ecr-helm            argocd-repo-ecr-helm            Owner    Retain
+argocd             ecr-helm-repo-creds             ecr-helm-repo-creds             Owner    Retain
+argocd             ecr-oci-argocd-override         argocd-repo-1                   Owner    Retain
+dependency-track   deptrack-db-secret              deptrack-db-secret              Owner    Retain
+dependency-track   deptrack-kek                    deptrack-kek                    Owner    Retain
+gitlab             config-database-password        config-database-password        Owner    Retain
+gitlab             config-gitaly-cluster-ca        config-gitaly-cluster-ca        Owner    Retain
+gitlab             config-gitlab-shell-token       config-gitlab-shell-token       Owner    Retain
+gitlab             config-login-gov                config-login-gov                Orphan   Retain
+gitlab             config-omniauth                 config-omniauth                 Owner    Retain
+gitlab             config-valkey-auth-token        config-valkey-auth-token        Owner    Retain
+gitlab             gitaly-token                    config-external-gitaly-token    Owner    Retain
+gitlab             gitlab-api-token                gitlab-api-token                Owner    Retain
+gitlab             login-gov-signing-key           login-gov-signing-key           Owner    Retain
+gitleaks-scanner   gitleaks-scanner                gitleaks-scanner                Owner    Retain
+monitoring         gitlab-alertmanager-webhook     gitlab-alertmanager-webhook     Owner    Retain
+monitoring         vmauth-commercial-credentials   vmauth-commercial-credentials   Owner    Retain
+monitoring         vmauth-enterprise-credentials   vmauth-enterprise-credentials   Owner    Retain
+monitoring         vmauth-gitaly-credentials       vmauth-gitaly-credentials       Owner    Retain
+monitoring         vmauth-runners-credentials      vmauth-runners-credentials      Owner    Retain
+precog             precog-portal-oidc              precog-portal-oidc              Owner    Retain
+[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get crd \
+  externalsecrets.external-secrets.io \
+  secretstores.external-secrets.io \
+  clustersecretstores.external-secrets.io \
+  pushsecrets.external-secrets.io \
+  clusterpushsecrets.external-secrets.io \
+  clusterexternalsecrets.external-secrets.io \
+  -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
+NAME                                         STORED-VERSIONS
+externalsecrets.external-secrets.io          [v1]
+secretstores.external-secrets.io             [v1]
+clustersecretstores.external-secrets.io      [v1]
+pushsecrets.external-secrets.io              [v1alpha1]
+clusterpushsecrets.external-secrets.io       [v1alpha1]
+clusterexternalsecrets.external-secrets.io   [v1]
+[ CORE-TEST ] ssm-user@mgmt14:~$ 
