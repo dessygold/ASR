@@ -197,3 +197,71 @@ For your environment specifically, this likely means:
 
 Dev/Test: Verify storedVersions, manifests, TLS, and RBAC. They may already be ready.
 Core Prod: Complete the v1beta1 stored-object migration before the 3.0 upgrade.
+
+
+
+
+Core Test is ready for the v1beta1 storage-version portion of the ESO 3.0 upgrade. All four required CRDs show:
+
+v1 served=true storage=true
+v1beta1 served=false storage=false
+storedVersions=["v1"]
+That means Core Test is no longer serving v1beta1, and Kubernetes reports that the listed ESO objects are stored only as v1.
+
+Core Test result
+CRD	v1beta1 served	Stored versions	Upgrade readiness
+externalsecrets.external-secrets.io	No	["v1"]	Ready
+clusterexternalsecrets.external-secrets.io	No	["v1"]	Ready
+secretstores.external-secrets.io	No	["v1"]	Ready
+clustersecretstores.external-secrets.io	No	["v1"]	Ready
+You can record this as:
+
+Core Test ESO CRD review completed. The ExternalSecret, ClusterExternalSecret, SecretStore, and ClusterSecretStore CRDs serve v1 only and report storedVersions=["v1"]. No v1beta1 stored-version migration is required for Core Test before upgrading ESO to 3.0.
+
+Core Prod result
+The Core Prod Argo CD CRD status shows:
+
+storedVersions:
+  - v1beta1
+  - v1
+This means Core Prod is not yet ready for the ESO 3.0 CRD upgrade.
+
+Even if the objects are currently returned through the v1 API, Kubernetes records that one or more objects may still be stored in etcd as v1beta1. ESO 3.0 removes v1beta1, and Kubernetes will reject the new CRD definition until the storage migration is completed.
+
+You need to perform the migration while Core Prod is still on ESO 2.15/current 2.x:
+
+Confirm whether all four affected CRDs list v1beta1 under storedVersions.
+
+Rewrite the existing ESO objects so Kubernetes stores them as v1.
+
+Patch the CRD status to remove v1beta1 only after the rewrite.
+
+Re-verify that every affected CRD shows:
+
+storedVersions=["v1"]
+Because you do not have kubectl access to Core Prod, you will need the cluster/platform owner to run the commands or grant appropriate read/write access under the approved upgrade process.
+
+What to request for Core Prod
+Ask the Core Prod cluster owner to run this while ESO 2.15/current 2.x is still deployed:
+
+for crd in externalsecrets clusterexternalsecrets secretstores clustersecretstores; do
+  kubectl get crd "${crd}.external-secrets.io" \
+    -o jsonpath='{.metadata.name}{"\n"}{range .spec.versions[*]}  {.name}{" served="}{.served}{" storage="}{.storage}{"\n"}{end}  storedVersions={.status.storedVersions}{"\n"}'
+done
+Then, if any of the four show storedVersions=["v1beta1","v1"], perform the storage rewrite:
+
+for kind in externalsecrets clusterexternalsecrets secretstores clustersecretstores; do
+  kubectl get "${kind}.external-secrets.io" --all-namespaces -o json \
+    | kubectl replace -f -
+done
+Afterward, update the CRD storage-version record:
+
+for crd in externalsecrets clusterexternalsecrets secretstores clustersecretstores; do
+  kubectl patch crd "${crd}.external-secrets.io" \
+    --subresource=status \
+    --type=merge \
+    -p '{"status":{"storedVersions":["v1"]}}'
+done
+Then run the first verification command again.
+
+Do not delete the CRDs or remove v1beta1 from storedVersions before rewriting the objects
