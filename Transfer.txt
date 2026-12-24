@@ -1,251 +1,199 @@
-RUNNERS BELOW
+BLUF: Your understanding is correct. ESO keeps its configuration as Kubernetes custom resources (for example, ExternalSecret, SecretStore, and ClusterSecretStore). Older ESO installations stored some of those objects in Kubernetes/etcd using the external-secrets.io/v1beta1 format. ESO 3.0 removes that format entirely, so Core Prod must be migrated to v1 before upgrading to 3.0.
 
-[ RUNNERS-DEV ] ssm-user@mgmt13:~$ kubectl --context runners get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.s
-tatus.storedVersions
-NAME                                         STORED-VERSIONS
-clusterexternalsecrets.external-secrets.io   [v1]
-[ RUNNERS-DEV ] ssm-user@mgmt13:~$ kubectl --context runners get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
-NAMESPACE               NAME                                                             STORETYPE            STORE                  REFRESH INTERVAL   STATUS              READY   LAST SYNC
-monitoring              externalsecret.external-secrets.io/gitlab-alertmanager-webhook   ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
-monitoring              externalsecret.external-secrets.io/vmauth-credentials            ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
-precog                  externalsecret.external-secrets.io/precog-github-tokens          SecretStore          precog-secret-store    1h                 SecretSyncedError   False   34d
-precog                  externalsecret.external-secrets.io/read-csda-registry            SecretStore          precog-secret-store    1h                 SecretSyncedError   False   34d
-runners-cdso-large      externalsecret.external-secrets.io/read-cdso-registry            ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
-runners-cdso-large      externalsecret.external-secrets.io/runner-token-cdso-large       ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
-runners-cdso-standard   externalsecret.external-secrets.io/read-cdso-registry            ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
-runners-cdso-standard   externalsecret.external-secrets.io/runner-token-cdso-standard    ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
-runners-default         externalsecret.external-secrets.io/runner-token-default          ClusterSecretStore   cluster-secret-store   1h                 SecretSyncedError   False   34d
+What v1beta1 means in simple terms
+This is not referring to the secret value stored in AWS Secrets Manager.
 
-NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
-            clustersecretstore.external-secrets.io/cluster-secret-store   118d   Valid    ReadWrite      True
+It refers to the Kubernetes API version used for ESO configuration objects:
 
-NAMESPACE   NAME                                                  AGE    STATUS   CAPABILITIES   READY
-precog      secretstore.external-secrets.io/precog-secret-store   184d   Valid    ReadWrite      True
-[ RUNNERS-DEV ] ssm-user@mgmt13:~$ kubectl --context runners get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
-NS                      NAME                          TARGET                        CREATE   DELETE
-monitoring              gitlab-alertmanager-webhook   gitlab-alertmanager-webhook   Owner    Retain
-monitoring              vmauth-credentials            vmauth-credentials            Owner    Retain
-precog                  precog-github-tokens          precog-github-tokens          Owner    Retain
-precog                  read-csda-registry            read-csda-registry            Owner    Retain
-runners-cdso-large      read-cdso-registry            read-cdso-registry            Owner    Retain
-runners-cdso-large      runner-token-cdso-large       runner-token-cdso-large       Owner    Retain
-runners-cdso-standard   read-cdso-registry            read-cdso-registry            Owner    Retain
-runners-cdso-standard   runner-token-cdso-standard    runner-token-cdso-standard    Owner    Retain
-runners-default         runner-token-default          runner-token-default          Owner    Retain
-[ RUNNERS-DEV ] ssm-user@mgmt13:~$
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+Earlier ESO versions stored resources like these in the v1beta1 format:
 
+ExternalSecret
 
-CORE BELOW
+ClusterExternalSecret
 
-[ CORE-DEV ] ssm-user@mgmt120:~$ kubectl --context core get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-clusterexternalsecrets.external-secrets.io   [v1]
-[ CORE-DEV ] ssm-user@mgmt120:~$ kubectl --context core get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
-NAMESPACE          NAME                                                               STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
-argocd             externalsecret.external-secrets.io/argocd-keycloak-secret          ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
-argocd             externalsecret.external-secrets.io/ecr-helm-repo-creds                                                         6h                 SecretSynced   True    3h37m
-dependency-track   externalsecret.external-secrets.io/deptrack-db-secret              ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    6h53m
-dependency-track   externalsecret.external-secrets.io/deptrack-kek                    ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    53m
-gitlab             externalsecret.external-secrets.io/config-database-password        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
-gitlab             externalsecret.external-secrets.io/config-gitaly-cluster-ca        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h30m
-gitlab             externalsecret.external-secrets.io/config-gitlab-shell-token       ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
-gitlab             externalsecret.external-secrets.io/config-omniauth                 ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    109m
-gitlab             externalsecret.external-secrets.io/config-valkey-auth-token        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
-gitlab             externalsecret.external-secrets.io/gitaly-token                    ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
-gitlab             externalsecret.external-secrets.io/gitlab-api-token                ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h8m
-monitoring         externalsecret.external-secrets.io/vmauth-enterprise-credentials   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    59m
-monitoring         externalsecret.external-secrets.io/vmauth-gitaly-credentials       ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    29m
-monitoring         externalsecret.external-secrets.io/vmauth-runners-credentials      ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    59m
+SecretStore
 
-NAMESPACE   NAME                                                               AGE    STATUS   LAST SYNC
-gitlab      pushsecret.external-secrets.io/config-gitlab-rails-secret-backup   135d   Synced   38m
-gitlab      pushsecret.external-secrets.io/gitlab-root-password                135d   Synced   29m
+ClusterSecretStore
 
-NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
-            clustersecretstore.external-secrets.io/cluster-secret-store   121d   Valid    ReadWrite      True
-[ CORE-DEV ] ssm-user@mgmt120:~$ kubectl --context core get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
-NS                 NAME                            TARGET                          CREATE   DELETE
-argocd             argocd-keycloak-secret          argocd-keycloak-secret          Owner    Retain
-argocd             ecr-helm-repo-creds             ecr-helm-repo-creds             Owner    Retain
-dependency-track   deptrack-db-secret              deptrack-db-secret              Owner    Retain
-dependency-track   deptrack-kek                    deptrack-kek                    Owner    Retain
-gitlab             config-database-password        config-database-password        Owner    Retain
-gitlab             config-gitaly-cluster-ca        config-gitaly-cluster-ca        Owner    Retain
-gitlab             config-gitlab-shell-token       config-gitlab-shell-token       Owner    Retain
-gitlab             config-omniauth                 config-omniauth                 Owner    Retain
-gitlab             config-valkey-auth-token        config-valkey-auth-token        Owner    Retain
-gitlab             gitaly-token                    config-external-gitaly-token    Owner    Retain
-gitlab             gitlab-api-token                gitlab-api-token                Owner    Retain
-monitoring         vmauth-enterprise-credentials   vmauth-enterprise-credentials   Owner    Retain
-monitoring         vmauth-gitaly-credentials       vmauth-gitaly-credentials       Owner    Retain
-monitoring         vmauth-runners-credentials      vmauth-runners-credentials      Owner    Retain
-[ CORE-DEV ] ssm-user@mgmt120:~$
+Newer ESO versions use:
 
+apiVersion: external-secrets.io/v1
+ESO 3.0 supports only v1 for those resource types.
 
-ENTERPRISE BELOW
+Why Core Prod needs action
+If Core Prod shows:
 
-[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ kubectl --context enterprise get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-clusterexternalsecrets.external-secrets.io   [v1]
-[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ kubectl --context enterprise get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
-NAMESPACE    NAME                                                             STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
-confluence   externalsecret.external-secrets.io/confluence-db                 ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    11h
-jira         externalsecret.external-secrets.io/jira-db                       ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    9h
-monitoring   externalsecret.external-secrets.io/gitlab-alertmanager-webhook   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    22m
-monitoring   externalsecret.external-secrets.io/vmauth-credentials            ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    8m37s
+storedVersions: ["v1beta1","v1"]
+it means Kubernetes/etcd may still contain ESO objects saved in the older v1beta1 format.
 
-NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
-            clustersecretstore.external-secrets.io/cluster-secret-store   308d   Valid    ReadWrite      True
-[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ kubectl --context enterprise get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
-NS           NAME                          TARGET                        CREATE   DELETE
-confluence   confluence-db                 confluence-db-creds           Owner    Retain
-jira         jira-db                       jira-db-creds                 Owner    Retain
-monitoring   gitlab-alertmanager-webhook   gitlab-alertmanager-webhook   Owner    Retain
-monitoring   vmauth-credentials            vmauth-credentials            Owner    Retain
-[ ENTERPRISE-DEV ] ssm-user@mgmt15:~$ 
+Even if kubectl get displays those resources as v1, their stored representation may still be v1beta1. Kubernetes tracks this through the CRD field:
 
+.status.storedVersions
+If you upgrade directly to ESO 3.0 while v1beta1 is still listed, Kubernetes will reject the updated CRD because it cannot remove an API version that may still be used to store data.
 
-TEST ENTERPRISE BELOW
+The upgrade would likely fail with an error similar to:
 
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl get crd clusterexternalsecrets.external-secrets.io \
-  -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-clusterexternalsecrets.external-secrets.io   [v1]
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl config rename-context \
-  arn:aws-us-gov:eks:us-gov-west-1:186572325402:cluster/enterprise-test-cluster \
-  enterprise
-Context "arn:aws-us-gov:eks:us-gov-west-1:186572325402:cluster/enterprise-test-cluster" renamed to "enterprise".
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-clusterexternalsecrets.external-secrets.io   [v1]
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
-NAMESPACE           NAME                                                               STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
-confluence          externalsecret.external-secrets.io/confluence-db                   ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    6h40m
-jira-service-desk   externalsecret.external-secrets.io/jira-sd-db                      ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    86m
-jira                externalsecret.external-secrets.io/jira-db                         ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    11h
-keycloak            externalsecret.external-secrets.io/keycloak-admin-creds            ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h41m
-keycloak            externalsecret.external-secrets.io/keycloak-db                     ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h41m
-monitoring          externalsecret.external-secrets.io/gitlab-alertmanager-webhook     ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    25m
-monitoring          externalsecret.external-secrets.io/vmauth-credentials              ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    20m
-nexus               externalsecret.external-secrets.io/nexus-db                        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    5h51m
-nexus               externalsecret.external-secrets.io/nexus-license                   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    21m
-nexus               externalsecret.external-secrets.io/nexus-monitoring-creds          ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    151m
-nexusiq             externalsecret.external-secrets.io/nexus-iq-license                ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    16m
-nexusiq             externalsecret.external-secrets.io/nexusiq-db                      ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    8h
-sonarqube           externalsecret.external-secrets.io/sonarqube-db                    ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    4h16m
-sonarqube           externalsecret.external-secrets.io/sonarqube-jwt                   ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    4h16m
-sonarqube           externalsecret.external-secrets.io/sonarqube-monitoring-passcode   ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    4h16m
+v1beta1 was previously a storage version and must remain in spec.versions
+until a storage migration ensures no data remains persisted in v1beta1
+Why Dev and Test may not show it
+Dev and Test probably:
 
-NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
-            clustersecretstore.external-secrets.io/cluster-secret-store   306d   Valid    ReadWrite      True
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
-NS                  NAME                            TARGET                          CREATE   DELETE
-confluence          confluence-db                   confluence-db-creds             Owner    Retain
-jira-service-desk   jira-sd-db                      jira-sd-db-creds                Owner    Retain
-jira                jira-db                         jira-db-creds                   Owner    Retain
-keycloak            keycloak-admin-creds            keycloak-admin-creds            Owner    Retain
-keycloak            keycloak-db                     keycloak-db-creds               Owner    Retain
-monitoring          gitlab-alertmanager-webhook     gitlab-alertmanager-webhook     Owner    Retain
-monitoring          vmauth-credentials              vmauth-credentials              Owner    Retain
-nexus               nexus-db                        nexus-db-creds                  Owner    Retain
-nexus               nexus-license                   nexus-license                   Owner    Retain
-nexus               nexus-monitoring-creds          nexus-monitoring-creds          Owner    Retain
-nexusiq             nexus-iq-license                nexusiq-license                 Owner    Retain
-nexusiq             nexusiq-db                      nexusiq-db-creds                Owner    Retain
-sonarqube           sonarqube-db                    sonarqube-db-creds              Owner    Retain
-sonarqube           sonarqube-jwt                   sonarqube-jwt-secret            Owner    Retain
-sonarqube           sonarqube-monitoring-passcode   sonarqube-monitoring-passcode   Owner    Retain
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$ kubectl --context enterprise get crd \
-  externalsecrets.external-secrets.io \
-  secretstores.external-secrets.io \
-  clustersecretstores.external-secrets.io \
-  pushsecrets.external-secrets.io \
-  clusterpushsecrets.external-secrets.io \
-  clusterexternalsecrets.external-secrets.io \
-  -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-externalsecrets.external-secrets.io          [v1]
-secretstores.external-secrets.io             [v1]
-clustersecretstores.external-secrets.io      [v1]
-pushsecrets.external-secrets.io              [v1alpha1]
-clusterpushsecrets.external-secrets.io       [v1alpha1]
-clusterexternalsecrets.external-secrets.io   [v1]
-[ ENTERPRISE-TEST ] ssm-user@mgmt159:~$
+were created after ESO began using v1 as the storage version; or
 
+had their ESO resources rewritten after the transition to v1; or
 
-CORE-TEST BELOW
+had fewer older resources created under previous ESO releases.
 
-[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get crd clusterexternalsecrets.external-secrets.io -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-clusterexternalsecrets.external-secrets.io   [v1]
-[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get externalsecrets,pushsecrets,clustersecretstores,secretstores -A
-NAMESPACE          NAME                                                               STORETYPE            STORE                  REFRESH INTERVAL   STATUS         READY   LAST SYNC
-argocd             externalsecret.external-secrets.io/argocd-keycloak-secret          ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    32m
-argocd             externalsecret.external-secrets.io/argocd-repo-ecr-helm                                                        6h                 SecretSynced   True    93m
-argocd             externalsecret.external-secrets.io/ecr-helm-repo-creds                                                         6h                 SecretSynced   True    93m
-argocd             externalsecret.external-secrets.io/ecr-oci-argocd-override                                                     10h                SecretSynced   True    93m
-dependency-track   externalsecret.external-secrets.io/deptrack-db-secret              ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    141m
-dependency-track   externalsecret.external-secrets.io/deptrack-kek                    ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    21m
-gitlab             externalsecret.external-secrets.io/config-database-password        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
-gitlab             externalsecret.external-secrets.io/config-gitaly-cluster-ca        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
-gitlab             externalsecret.external-secrets.io/config-gitlab-shell-token       ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
-gitlab             externalsecret.external-secrets.io/config-login-gov                ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    21m
-gitlab             externalsecret.external-secrets.io/config-omniauth                 ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    3h10m
-gitlab             externalsecret.external-secrets.io/config-valkey-auth-token        ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
-gitlab             externalsecret.external-secrets.io/gitaly-token                    ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
-gitlab             externalsecret.external-secrets.io/gitlab-api-token                ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    7h33m
-gitlab             externalsecret.external-secrets.io/login-gov-signing-key           ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    39m
-gitleaks-scanner   externalsecret.external-secrets.io/gitleaks-scanner                ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    18m
-monitoring         externalsecret.external-secrets.io/gitlab-alertmanager-webhook     ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
-monitoring         externalsecret.external-secrets.io/vmauth-commercial-credentials   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
-monitoring         externalsecret.external-secrets.io/vmauth-enterprise-credentials   ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
-monitoring         externalsecret.external-secrets.io/vmauth-gitaly-credentials       ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
-monitoring         externalsecret.external-secrets.io/vmauth-runners-credentials      ClusterSecretStore   cluster-secret-store   1h                 SecretSynced   True    33m
-precog             externalsecret.external-secrets.io/precog-portal-oidc              ClusterSecretStore   cluster-secret-store   24h                SecretSynced   True    119m
+Core Prod likely has a longer-lived ESO installation and still retains the old storage-version record.
 
-NAMESPACE   NAME                                                               AGE    STATUS   LAST SYNC
-gitlab      pushsecret.external-secrets.io/config-gitlab-rails-secret-backup   163d   Synced   16m
-gitlab      pushsecret.external-secrets.io/gitlab-root-password                372d   Synced   29m
+This does not automatically mean there is a problem in Prod. It means the required storage migration must be performed before the 3.0 upgrade.
 
-NAMESPACE   NAME                                                          AGE    STATUS   CAPABILITIES   READY
-            clustersecretstore.external-secrets.io/cluster-secret-store   372d   Valid    ReadWrite      True
-[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get externalsecrets -A -o custom-columns=NS:.metadata.namespace,NAME:.metadata.name,TARGET:.spec.target.name,CREATE:.spec.target.creationPolicy,DELETE:.spec.target.deletionPolicy
-NS                 NAME                            TARGET                          CREATE   DELETE
-argocd             argocd-keycloak-secret          argocd-keycloak-secret          Owner    Retain
-argocd             argocd-repo-ecr-helm            argocd-repo-ecr-helm            Owner    Retain
-argocd             ecr-helm-repo-creds             ecr-helm-repo-creds             Owner    Retain
-argocd             ecr-oci-argocd-override         argocd-repo-1                   Owner    Retain
-dependency-track   deptrack-db-secret              deptrack-db-secret              Owner    Retain
-dependency-track   deptrack-kek                    deptrack-kek                    Owner    Retain
-gitlab             config-database-password        config-database-password        Owner    Retain
-gitlab             config-gitaly-cluster-ca        config-gitaly-cluster-ca        Owner    Retain
-gitlab             config-gitlab-shell-token       config-gitlab-shell-token       Owner    Retain
-gitlab             config-login-gov                config-login-gov                Orphan   Retain
-gitlab             config-omniauth                 config-omniauth                 Owner    Retain
-gitlab             config-valkey-auth-token        config-valkey-auth-token        Owner    Retain
-gitlab             gitaly-token                    config-external-gitaly-token    Owner    Retain
-gitlab             gitlab-api-token                gitlab-api-token                Owner    Retain
-gitlab             login-gov-signing-key           login-gov-signing-key           Owner    Retain
-gitleaks-scanner   gitleaks-scanner                gitleaks-scanner                Owner    Retain
-monitoring         gitlab-alertmanager-webhook     gitlab-alertmanager-webhook     Owner    Retain
-monitoring         vmauth-commercial-credentials   vmauth-commercial-credentials   Owner    Retain
-monitoring         vmauth-enterprise-credentials   vmauth-enterprise-credentials   Owner    Retain
-monitoring         vmauth-gitaly-credentials       vmauth-gitaly-credentials       Owner    Retain
-monitoring         vmauth-runners-credentials      vmauth-runners-credentials      Owner    Retain
-precog             precog-portal-oidc              precog-portal-oidc              Owner    Retain
-[ CORE-TEST ] ssm-user@mgmt14:~$ kubectl  get crd \
-  externalsecrets.external-secrets.io \
-  secretstores.external-secrets.io \
-  clustersecretstores.external-secrets.io \
-  pushsecrets.external-secrets.io \
-  clusterpushsecrets.external-secrets.io \
-  clusterexternalsecrets.external-secrets.io \
-  -o custom-columns=NAME:.metadata.name,STORED-VERSIONS:.status.storedVersions
-NAME                                         STORED-VERSIONS
-externalsecrets.external-secrets.io          [v1]
-secretstores.external-secrets.io             [v1]
-clustersecretstores.external-secrets.io      [v1]
-pushsecrets.external-secrets.io              [v1alpha1]
-clusterpushsecrets.external-secrets.io       [v1alpha1]
-clusterexternalsecrets.external-secrets.io   [v1]
-[ CORE-TEST ] ssm-user@mgmt14:~$ 
+ESO 2.15 → 3.0: Key changes
+1. v1beta1 is removed — required action for Core Prod
+ESO 3.0 removes:
+
+external-secrets.io/v1beta1
+for:
+
+ExternalSecret
+ClusterExternalSecret
+SecretStore
+ClusterSecretStore
+Required approach
+While still running ESO 2.15 / current 2.x:
+
+Ensure manifests, Helm releases, GitOps resources, and automation use external-secrets.io/v1, not v1beta1.
+
+Rewrite existing ESO resources so Kubernetes persists them using v1.
+
+Update CRD storedVersions to ["v1"].
+
+Confirm all four affected CRDs show only v1.
+
+Upgrade ESO to 3.0.
+
+Do not delete ESO CRDs to solve this. Deleting a CRD deletes all objects of that kind and can cause ESO-managed Kubernetes Secrets to be garbage collected.
+
+Do not manually remove v1beta1 from storedVersions before rewriting the resources. Doing that could make remaining older objects unreadable.
+
+2. TLS 1.0 and TLS 1.1 are no longer allowed
+ESO 3.0 rejects explicit TLS minimum versions of 1.0 or 1.1.
+
+Check the Helm values used by each platform deployment for:
+
+tls:
+  minVersion: ""
+
+webhook:
+  tls:
+    minVersion: ""
+
+certController:
+  tls:
+    minVersion: ""
+Also check extraArgs, webhook.extraArgs, and certController.extraArgs for legacy values like:
+
+--tls-min-version=1.0
+--tls-min-version=1.1
+If you find either version, change it to TLS 1.2 or TLS 1.3, or remove the explicit setting to use the Go runtime default.
+
+If you do not set a legacy TLS override, this may require no change.
+
+3. RBAC permissions change
+After ESO 3.0:
+
+Kubernetes users with standard edit or admin permissions can still manage:
+
+ExternalSecret
+
+PushSecret
+
+They will lose write access to:
+
+SecretStore
+
+ClusterSecretStore
+
+ClusterExternalSecret
+
+ClusterPushSecret
+
+ESO generators
+
+This matters because your platform model includes a cluster-wide ClusterSecretStore. Whoever manages that resource must have the new platform-level permissions after the upgrade.
+
+Application teams deploying ExternalSecret and approved PushSecret resources with their applications should generally be unaffected, assuming they do not create or modify stores or generators.
+
+4. ClusterExternalSecret finalizers change
+ESO 3.0 removes old finalizers previously used with ClusterExternalSecret.
+
+If your configuration uses the defaults:
+
+processClusterExternalSecret: true
+scopedRBAC: false
+ESO 3.0 should remove the old finalizers automatically.
+
+You only need manual cleanup if your deployment disables processClusterExternalSecret or uses scopedRBAC: true.
+
+Recommended upgrade-preparation checklist
+All clusters: Dev, Test, and Prod
+Run this before upgrading:
+
+for crd in externalsecrets clusterexternalsecrets secretstores clustersecretstores; do
+  kubectl get crd "${crd}.external-secrets.io" \
+    -o jsonpath='{.metadata.name}{"\n"}{range .spec.versions[*]}  {.name}{" served="}{.served}{" storage="}{.storage}{"\n"}{end}  storedVersions={.status.storedVersions}{"\n"}'
+done
+Interpret the output:
+
+Result	Action
+v1beta1 served=true	Find and convert all clients/manifests/Helm releases using v1beta1; remove crds.unsafeServeV1Beta1 from values or set it to false while on 2.x.
+storedVersions includes v1beta1	Rewrite existing ESO objects and complete stored-version migration before upgrading.
+Only v1 is served and storedVersions=["v1"]	No v1beta1 migration action is needed for that CRD.
+Core Prod: likely required migration
+Because you observed v1beta1 in Core Prod, the next steps should be completed in accordance with your approved change process:
+
+for kind in externalsecrets clusterexternalsecrets secretstores clustersecretstores; do
+  kubectl get "${kind}.external-secrets.io" --all-namespaces -o json \
+    | kubectl replace -f -
+done
+This rewrites the existing resources through the v1 API so Kubernetes can store them in the current storage version. It does not intentionally change their specifications.
+
+Then, after the rewrite completes, update the stored-version record:
+
+for crd in externalsecrets clusterexternalsecrets secretstores clustersecretstores; do
+  kubectl patch crd "${crd}.external-secrets.io" \
+    --subresource=status \
+    --type=merge \
+    -p '{"status":{"storedVersions":["v1"]}}'
+done
+Finally, re-run the verification command. Each of the four CRDs should show:
+
+storedVersions=["v1"]
+Perform this under the approved maintenance/change process. The ESO webhook must be healthy and reachable because the migration rewrites ESO objects through the Kubernetes API.
+
+Before moving to ESO 3.0
+Confirm:
+
+No GitOps or application manifests contain:
+
+external-secrets.io/v1beta1
+No Helm values contain:
+
+crds.unsafeServeV1Beta1: true
+All four primary ESO CRDs show:
+
+storedVersions=["v1"]
+No legacy TLS 1.0/1.1 configuration is present.
+
+Platform administrators who manage ClusterSecretStore have appropriate RBAC after the upgrade.
+
+The finalizer behavior is reviewed if ClusterExternalSecret is used.
+
+The upgrade is validated in lower environments before Core Prod.
+
+For your environment specifically, this likely means:
+
+Dev/Test: Verify storedVersions, manifests, TLS, and RBAC. They may already be ready.
+Core Prod: Complete the v1beta1 stored-object migration before the 3.0 upgrade.
