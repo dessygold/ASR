@@ -1,6 +1,7 @@
-kubectl --context core get clusterrolebindings,rolebindings -A -o custom-columns=KIND:.kind,NS:.metadata.namespace,NAME:.metadata.name,ROLE:.roleRef.name,SUBJECTS:.subjects[*].name | awk '$4=="edit" || $4=="admin"'
-
-
-
-
-kubectl --context core get deployment -n external-secrets -o jsonpath='{range .items[*]}{.metadata.name}{"  "}{.spec.template.spec.containers[0].args}{"\n"}{end}'
+[ CORE-TEST ] ssm-user@mgmt14:/usr/bin$ kubectl  get clusterrolebindings,rolebindings -A -o custom-columns=KIND:.kind,NS:.metadata.namespace,NAME:.metadata.name,ROLE:.r
+oleRef.name,SUBJECTS:.subjects[*].name | awk '$4=="edit" || $4=="admin"'
+[ CORE-TEST ] ssm-user@mgmt14:/usr/bin$ kubectl get deployment -n external-secrets -o jsonpath='{range .items[*]}{.metadata.name}{"  "}{.spec.template.spec.containers[0].args}{"\n"}{end}'
+external-secrets  ["--concurrent=1","--metrics-addr=:8080","--loglevel=info","--zap-time-encoding=epoch"]
+external-secrets-cert-controller  ["certcontroller","--crd-requeue-interval=5m","--service-name=external-secrets-webhook","--service-namespace=external-secrets","--secret-name=external-secrets-webhook","--secret-namespace=external-secrets","--metrics-addr=:8080","--healthz-addr=:8081","--loglevel=info","--zap-time-encoding=epoch","--enable-partial-cache=true"]
+external-secrets-webhook  ["webhook","--port=10250","--dns-name=external-secrets-webhook.external-secrets.svc","--cert-dir=/tmp/certs","--check-interval=5m","--metrics-addr=:8080","--healthz-addr=:8081","--loglevel=info","--zap-time-encoding=epoch"]
+[ CORE-TEST ] ssm-user@mgmt14:/usr/bin$
