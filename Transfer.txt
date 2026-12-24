@@ -1,7 +1,74 @@
-[ CORE-TEST ] ssm-user@mgmt14:/usr/bin$ kubectl  get clusterrolebindings,rolebindings -A -o custom-columns=KIND:.kind,NS:.metadata.namespace,NAME:.metadata.name,ROLE:.r
-oleRef.name,SUBJECTS:.subjects[*].name | awk '$4=="edit" || $4=="admin"'
-[ CORE-TEST ] ssm-user@mgmt14:/usr/bin$ kubectl get deployment -n external-secrets -o jsonpath='{range .items[*]}{.metadata.name}{"  "}{.spec.template.spec.containers[0].args}{"\n"}{end}'
-external-secrets  ["--concurrent=1","--metrics-addr=:8080","--loglevel=info","--zap-time-encoding=epoch"]
-external-secrets-cert-controller  ["certcontroller","--crd-requeue-interval=5m","--service-name=external-secrets-webhook","--service-namespace=external-secrets","--secret-name=external-secrets-webhook","--secret-namespace=external-secrets","--metrics-addr=:8080","--healthz-addr=:8081","--loglevel=info","--zap-time-encoding=epoch","--enable-partial-cache=true"]
-external-secrets-webhook  ["webhook","--port=10250","--dns-name=external-secrets-webhook.external-secrets.svc","--cert-dir=/tmp/certs","--check-interval=5m","--metrics-addr=:8080","--healthz-addr=:8081","--loglevel=info","--zap-time-encoding=epoch"]
-[ CORE-TEST ] ssm-user@mgmt14:/usr/bin$
+# External Secrets 2.15 to 3.0: readiness summary
+
+23 December 2026. Target version 3.0.0 (go-ahead received). The 3.0.0 chart and image are already in ECR.
+
+**Bottom line:** prod core needs a one-time data migration before it can upgrade. No dev or test cluster checked so far needs it. We upgrade **dev first, then test, then prod**.
+
+✅ fine  ⚠️ still to confirm  ❌ action needed
+
+## Are we ready?
+
+| Environment | Status | What is in the way |
+| :-- | :-- | :-- |
+| Dev | ⚠️ Almost | Argo CD is down. Runners secrets are already failing |
+| Test | ⚠️ Partly checked | Runners and commercial not checked. Argo CD is down |
+| Prod | ❌ Not yet | Core needs the data migration |
+
+> **Note: prod core needs a migration before the upgrade.** Its `storedVersions` still lists the old `v1beta1` format, which 3.0 removes. The other prod systems show `v1` only, on the definitions checked.
+>
+> **What the migration does** (by an admin, while still on 2.15):
+> 1. Takes a backup of the External Secrets objects.
+> 2. Re-saves each object in the new `v1` format.
+> 3. Removes `v1beta1` from the `storedVersions` record.
+> 4. Confirms only `v1` is listed and secrets are still syncing.
+>
+> It does not change the secret values or the ESO version. Only then do we upgrade prod.
+
+## The four big changes in 3.0
+
+| Change | Dev | Test | Prod |
+| :-- | :-- | :-- | :-- |
+| **1. Old data format (`v1beta1`) is removed** | ✅ Core, enterprise, runners clean | ✅ Core, enterprise clean. ⚠️ Runners, commercial | ❌ **Core: migrate first.** ✅ Others, on what was checked |
+| **2. Finalizers (old cleanup markers) are removed** | ✅ Automatic | ✅ Automatic | ✅ Automatic |
+| **3. TLS 1.0 and 1.1 are rejected** | ✅ Not set | ✅ Not set | ✅ Not set |
+| **4. `edit` and `admin` roles can no longer change secret stores** | ⚠️ To confirm | ✅ Core: no one holds these roles. ⚠️ Others | ⚠️ To confirm |
+
+- **Items 2 and 3: we set no values for finalizers or TLS, so the chart defaults apply automatically.** For finalizers, ESO removes the old ones itself. For TLS, the default minimum is TLS 1.2. No action needed.
+- This comes from our deployment settings, which are shared by all environments. Confirmed on the live cluster for test core.
+- Item 4 affects who can make changes. It does not stop secrets syncing.
+
+## Are secrets syncing today?
+
+| System | Dev | Test | Prod |
+| :-- | :-- | :-- | :-- |
+| Core | ✅ | ✅ | ⚠️ Not checked |
+| Enterprise | ✅ | ✅ | ⚠️ Not checked |
+| Runners | ❌ All 9 failing for 34 days | ⚠️ Not checked | ⚠️ Not checked |
+| Commercial | Not in dev | ⚠️ Not checked | ⚠️ Not checked |
+
+## What needs to be done
+
+**1. Dev**
+- Find and fix the runners secret failures.
+- Once Argo CD is back: upgrade, test, and practise a rollback.
+
+**2. Test**
+- Check runners and commercial.
+- Upgrade and test (first time on commercial).
+
+**3. Prod**
+- Finish the checks on enterprise, runners and commercial.
+- An admin migrates core's stored data (backup first, version stays 2.15).
+- Upgrade and test in an approved change window.
+
+## Risks
+
+- **Argo CD's registry login on core appears to come from External Secrets** (to confirm). If it stops refreshing after the upgrade, Argo CD cannot deploy or roll back after about 12 hours. Check it first.
+- **The prod migration has no real rehearsal**, because no dev or test cluster checked needs it.
+- All systems in one environment upgrade at the same time.
+
+## Help needed
+
+1. An admin to run the prod core migration.
+2. Argo CD restored for dev and test.
+3. Confirmation of who manages secret stores (item 4).
